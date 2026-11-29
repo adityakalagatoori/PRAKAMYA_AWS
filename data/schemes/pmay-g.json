@@ -1,0 +1,52 @@
+{
+  "id": "pmay-g",
+  "name_en": "PM Awas Yojana - Gramin",
+  "name_hi": "प्रधानमंत्री आवास योजना - ग्रामीण",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Financial assistance to build a pucca house for eligible rural households",
+  "benefit_text_hi": "पात्र ग्रामीण परिवारों को पक्का घर बनाने के लिए आर्थिक सहायता",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://pmayg.dord.gov.in",
+  "document_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241119437801.pdf",
+  "source_clause": "PMAY-G (PIB backgrounder, November 2024): beneficiaries are identified through SECC 2011 and Awaas+ (2018) surveys, verified by Gram Sabhas. Houseless households and households with kuccha walls and roofs (SECC 2011) are eligible groups. No income ceiling is stated.",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "area",
+      "op": "eq",
+      "value": "rural"
+    }
+  ],
+  "documents": [
+    {
+      "code": "land_record",
+      "name_en": "Proof of house site land",
+      "name_hi": "आवास स्थल भूमि का प्रमाण",
+      "where_en": "Gram panchayat / revenue office",
+      "where_hi": "ग्राम पंचायत / राजस्व कार्यालय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Official text read: PIB PMAY-G backgrounder, Nov 2024 (https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241119437801.pdf), quoted: \"Under this scheme, the beneficiaries are identified through SECC 2011 and Awaas+ (2018) surveys, verified by Gram Sabhas.\" Also: \"Special prioritization will also be given based on cumulative deprivation scores, calculated using the following socio-economic parameters:\" Eligibility per same PDF: \"Houseless Households: All households without any shelter.\" and \"Households with Kuccha Houses: Households living in homes with kuccha walls and kuccha roofs or houses with zero, one, or two rooms as per the Socio Economic and Caste Census (SECC) 2011.\" No income ceiling stated. No unit assistance amount stated. pmayg.nic.in was unreachable (DNS error, getaddrinfo ENOTFOUND); the PMAY-G guidelines PDF was not found on an official host.",
+  "needs_manual_check": [
+    {
+      "hi": "घर SECC 2011 या आवास+ (2018) सर्वे की सूची में हो और ग्राम सभा ने सत्यापित किया हो",
+      "en": "Your household is in the SECC 2011 or Awaas+ (2018) survey list and verified by the Gram Sabha"
+    },
+    {
+      "hi": "बेघर हों या कच्चे घर में रहते हों (प्राथमिकता मानदंड के अनुसार)",
+      "en": "Houseless, or living in a kuccha house, under the priority criteria"
+    }
+  ],
+  "extra_conditions_en": "Your household must appear in the SECC 2011 or Awaas+ (2018) survey list, approved by the Gram Sabha. Houseless and kuccha-house households are given priority.",
+  "extra_conditions_hi": "आपका परिवार SECC 2011 या Awaas+ (2018) सर्वे की सूची में होना चाहिए, जिसे ग्राम सभा ने मंज़ूरी दी हो। बेघर और कच्चे घर वाले परिवारों को प्राथमिकता दी जाती है।"
+}

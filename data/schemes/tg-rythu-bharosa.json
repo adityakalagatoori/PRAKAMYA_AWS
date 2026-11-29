@@ -1,0 +1,52 @@
+{
+  "id": "tg-rythu-bharosa",
+  "name_en": "Rythu Bharosa",
+  "name_hi": "रैयतु भरोसा",
+  "level": "state",
+  "state": "TG",
+  "benefit_text_en": "Rs 12,000 per acre a year of cultivable land recorded in Bhu Bharati (Dharani), so the amount depends on the acres.",
+  "benefit_text_hi": "भू भारती (धरणी) पोर्टल पर दर्ज खेती योग्य ज़मीन पर प्रति एकड़ सालाना ₹12,000, इसलिए रकम एकड़ के हिसाब से तय होती है।",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://rythubharosa.telangana.gov.in",
+  "document_url": "https://rythubharosa.telangana.gov.in/assets/files/GO%20Rt%20No.%2018_%20Rythu%20Bharosa%20Scheme%202025.pdf",
+  "source_clause": "Telangana Government Order G.O.Rt.No.18, dated 10 January 2025, Rythu Bharosa scheme: investment support raised to Rs 12,000 per acre a year; paid to pattadars on cultivable land recorded in Bhu Bharati (Dharani); ROFR patta holders are also eligible. Effective 26 January 2025.",
+  "last_checked": "2026-11-28",
+  "rules": [
+    {
+      "field": "owns_land",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "documents": [
+    {
+      "code": "land_record",
+      "name_en": "Land ownership record (pattadar passbook)",
+      "name_hi": "भूमि स्वामित्व रिकॉर्ड (पट्टादार पासबुक)",
+      "where_en": "Revenue / land records office",
+      "where_hi": "राजस्व / भूमि अभिलेख कार्यालय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Telugu G.O. read from page images; a Telugu reader should proofread the quoted clauses. Telangana Budget in Brief 2026-27 shows Rs 18,000 crore. Payments for the Oct-Nov 2026 instalment are not verified. Rythu Bima is excluded: it was replaced by the new family insurance scheme (not verified).",
+  "needs_manual_check": [
+    {
+      "hi": "ज़मीन खेती योग्य हो और भूमि भारती (धरणी) पोर्टल पर दर्ज हो; गैर-खेती ज़मीन शामिल नहीं",
+      "en": "The land is cultivable and recorded in Bhu Bharati (Dharani); non-cultivable land is excluded"
+    },
+    {
+      "hi": "पट्टेदार या ROFR पट्टेदार हों",
+      "en": "You are a patta holder or a ROFR patta holder"
+    }
+  ],
+  "extra_conditions_en": "The land must be cultivable and recorded in Bhu Bharati (Dharani). Non-cultivable land is excluded. Pattadar and ROFR patta holders are eligible.",
+  "extra_conditions_hi": "ज़मीन खेती योग्य होनी चाहिए और भू भारती (धरणी) पर दर्ज हो। गैर-खेती ज़मीन बाहर रखी गई है। पट्टादार और ROFR पट्टाधारक पात्र हैं।"
+}

@@ -1,0 +1,86 @@
+Check names before you apply
+Money can get stuck even when you are eligible. Check before you apply.
+Names are compared on this phone. They are not sent or saved anywhere.
+For which scheme?
+Another scheme (names only)
+Type the name exactly as written on each
+Name on Aadhaar card
+Name in bank passbook
+Name on land record or other document
+Is your e-KYC done?
+Is your bank account linked to Aadhaar?
+Is your land record seeded on the PM-KISAN portal?
+Not sure
+Type at least two names and answer every question.
+No difference found in what you typed
+Some questions are still unanswered.
+This does not guarantee payment or approval. To correct a name, ask the office that issued the document.
+PIB, 12 August 2026
+Payments stopped if incomplete (PIB, 2025)
+Check your own status
+e-KYC is not done.
+The bank account is not linked to Aadhaar.
+The land record is not seeded on the portal.
+Complete e-KYC: on the PM-KISAN portal or app (OTP or face), or at a Common Service Centre (fingerprint).
+Ask your bank branch to link the account with your Aadhaar.
+Ask at your village or block agriculture or revenue office.
+Fix this first
+Check this
+No difference
+The names you typed are identical.
+Only capital letters, dots or spaces differ.
+One has a title such as Shri or Smt.
+Parts of the name are joined in one and separate in the other.
+The words are in a different order.
+One has a full word where the other has only an initial.
+Part of the name is missing on one document.
+The spelling differs.
+These names look different.
+The Hindi and English names seem to sound alike. This is approximate, so check by eye.
+The Hindi and English names seem different. This is approximate, so check by eye.
+These scripts cannot be compared here. Please compare them yourself.
+Source check history
+The check history could not be loaded just now.
+No checks have been recorded yet.
+Failed checks are shown too. A source that could not be checked may have changed. Only facts about official sources are recorded, nothing about you.
+Checked: first copy saved, nothing to compare yet
+Checked: no change found
+Checked: change found, rules need re-reading
+Check failed: the official source could not be fetched
+Check failed: the expected text was not found on the page
+Not checked: no automatic check is set up for this scheme
+Namo Lakshmi Yojana
+Gruha Lakshmi
+Rythu Bharosa
+Annapurna Yojana
+Indira Gandhi National Disability Pension (Kerala)
+Rs 2,000 a month by direct transfer to women who head a household on an Antyodaya, BPL or APL ration card.
+Rs 12,000 per acre a year of cultivable land recorded in Bhu Bharati (Dharani), so the amount depends on the acres.
+Rs 3,000 a month, credited directly to the Aadhaar-linked bank account of women aged 25 to 60 living in West Bengal.
+Rs 2,000 a month for destitute persons with a disability above 40%, whose family income is up to Rs 1 lakh a year. No upper age limit.
+The ₹6 lakh income limit applies only to girls who did not come through a government or RTE admission route
+Aid stops if attendance falls below 80%
+You and your husband do not pay income tax or file GST returns
+Only one woman per family receives the benefit
+Disability above 40%, with a medical certificate
+Destitute, land under 2 acres, and no government or public-sector pension
+Land is recorded in your or your family's name and linked on the PM-KISAN portal
+e-KYC is complete and your bank account is linked to Aadhaar
+You are not in an excluded higher-income group, such as income-tax payers; check the official list
+The household is poor, as shown by the deprivation declaration
+No other LPG connection exists in the household
+You work by hand in one of the 18 traditional trades
+Only one member of a family can register
+Your household is in the SECC 2011 or Awaas+ (2018) survey list and verified by the Gram Sabha
+Houseless, or living in a kuccha house, under the priority criteria
+You do not own a pucca house anywhere in India
+The land is cultivable and recorded in Bhu Bharati (Dharani); non-cultivable land is excluded
+You are a patta holder or a ROFR patta holder
+Rural, living in a hut, and listed in the Housing for All survey
+You have a patta or ownership document for the house site
+Less than 5 acres wet or 10 acres dry land; electricity use under 3,600 units a year
+No government or public-sector employee or pensioner in the family, no income-tax filer, and no four-wheeler for own use
+Studied in a government or aided Tamil-medium school, classes 6 to 12
+Only during the first higher education course; not for a second degree
+You are not in permanent government employment, not an income-tax payer and not an illegal immigrant
+Up to Rs 50,000 over Standards 9 to 12: Rs 500 a month for 10 months a year in Std 9-10, plus Rs 10,000 after the Std 10 board exam; Rs 750 a month in Std 11-12, plus Rs 15,000 after the Std 12 board exam.

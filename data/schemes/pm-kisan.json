@@ -1,0 +1,57 @@
+{
+  "id": "pm-kisan",
+  "name_en": "PM-KISAN",
+  "name_hi": "पीएम-किसान",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Income support payment to eligible farmer families",
+  "benefit_text_hi": "पात्र किसान परिवारों को आय सहायता",
+  "benefit_inr_per_year": 6000,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://pmkisan.gov.in",
+  "document_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+  "source_clause": "PM-KISAN Operational Guidelines (revised 29.03.2020), Ministry of Agriculture & Farmers Welfare: Rs 6,000 a year in three instalments of Rs 2,000 into Aadhaar-seeded bank accounts. The definition of farmer's family covers husband, wife and minor children who own cultivable land in the land records. Higher-economic-status exclusions apply.",
+  "source_quote": "The financial benefit of Rs.6000/- per year is to be released to the eligible farmers in three installments of Rs.2000/- each every 4-month / trimester",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "owns_land",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "documents": [
+    {
+      "code": "land_record",
+      "name_en": "Land ownership record",
+      "name_hi": "भूमि स्वामित्व अभिलेख",
+      "where_en": "Revenue / land records office",
+      "where_hi": "राजस्व / भूमि अभिलेख कार्यालय"
+    },
+    {
+      "code": "aadhaar_linked_bank",
+      "name_en": "Bank account linked to Aadhaar",
+      "name_hi": "आधार से जुड़ा बैंक खाता",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "PM-KISAN Operational Guidelines (Revised as on 29.03.2020), Ministry of Agriculture & Farmers Welfare, Department of Agriculture, Cooperation & Farmers Welfare: scheme objective, definition of farmer's family, and paragraph 10.1 on transfer of benefit. Read 2026-11-22 from the official PDF (new-1.pdf). The guideline sets no land-size cap; the earlier 2-hectare cap was removed on 1 June 2019 per the official FAQ summary. Higher-economic-status exclusions apply.",
+  "needs_manual_check": [
+    {
+      "hi": "भूमि रिकॉर्ड आपके या परिवार के नाम पर हो और PM-KISAN पोर्टल पर जुड़ा हो",
+      "en": "Land is recorded in your or your family's name and linked on the PM-KISAN portal"
+    },
+    {
+      "hi": "e-KYC पूरा हो, बैंक खाता आधार से जुड़ा हो",
+      "en": "e-KYC is complete and your bank account is linked to Aadhaar"
+    },
+    {
+      "hi": "उच्च आर्थिक स्थिति वाली श्रेणियों में न आते हों (जैसे आयकर दाता); आधिकारिक सूची देखें",
+      "en": "You are not in an excluded higher-income group, such as income-tax payers; check the official list"
+    }
+  ],
+  "extra_conditions_en": "The land must be in the family's name in the land records and seeded on the PM-KISAN portal. An Aadhaar-linked bank account and e-KYC are mandatory, and payments stop until they are done. The guideline excludes higher-income groups.",
+  "extra_conditions_hi": "ज़मीन परिवार के नाम पर भूमि रिकॉर्ड में हो और PM-KISAN पोर्टल पर जुड़ी हो। आधार से जुड़ा बैंक खाता और e-KYC ज़रूरी हैं; इनके बिना भुगतान रुक जाता है। दिशानिर्देश के अनुसार कुछ उच्च आय वाले वर्ग बाहर रखे गए हैं।"
+}

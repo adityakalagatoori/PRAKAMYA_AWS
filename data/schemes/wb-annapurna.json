@@ -1,0 +1,51 @@
+{
+  "id": "wb-annapurna",
+  "name_en": "Annapurna Yojana",
+  "name_hi": "अन्नपूर्णा योजना",
+  "level": "state",
+  "state": "WB",
+  "benefit_text_en": "Rs 3,000 a month, credited directly to the Aadhaar-linked bank account of women aged 25 to 60 living in West Bengal.",
+  "benefit_text_hi": "पश्चिम बंगाल में रहने वाली 25 से 60 वर्ष की महिलाओं को हर महीने ₹3,000, आधार से जुड़े बैंक खाते में सीधे।",
+  "benefit_inr_per_year": 36000,
+  "income_limit_rs": null,
+  "status": "to_verify",
+  "source_url": "https://wb.gov.in/government-schemes-details-annaapurna-yojana.aspx",
+  "document_url": "https://finance.wb.gov.in/writereaddata/Budget_Speech/2026_English.pdf",
+  "source_clause": "West Bengal Government, Annapurna Yojana (scheme page last updated 26 June 2026); the 2026-27 budget speech (22 June 2026, page 11) gives the same Rs 3,000 a month for women aged 25-60 residing in West Bengal.",
+  "last_checked": "2026-11-28",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 25
+    },
+    {
+      "field": "age",
+      "op": "lte",
+      "value": 60
+    }
+  ],
+  "documents": [
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Gazette or order number and date not found; a blog's order number was not used. Exclusion of government pensioners and aided or local-body staff is not confirmed (secondary reports only). Automatic transfer of Lakshmir Bhandar beneficiaries and the registration window are not verified.",
+  "needs_manual_check": [
+    {
+      "hi": "स्थायी सरकारी नौकरी न हो, आयकर दाता न हों और अवैध प्रवासी न हों",
+      "en": "You are not in permanent government employment, not an income-tax payer and not an illegal immigrant"
+    }
+  ],
+  "extra_conditions_en": "Permanent government employees and income-tax payers are not eligible. Applicants must not be illegal immigrants, and must live in West Bengal.",
+  "extra_conditions_hi": "स्थायी सरकारी कर्मचारी और आयकर दाता पात्र नहीं हैं। आवेदक अवैध प्रवासी नहीं होना चाहिए और पश्चिम बंगाल में रहती हो।"
+}

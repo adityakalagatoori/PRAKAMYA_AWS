@@ -1,0 +1,52 @@
+{
+  "id": "pm-vishwakarma",
+  "name_en": "PM Vishwakarma",
+  "name_hi": "प्रधानमंत्री विश्वकर्मा योजना",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Support for artisans and craftspeople: skill training, toolkit incentive and loans",
+  "benefit_text_hi": "कारीगरों और शिल्पकारों के लिए कौशल प्रशिक्षण, टूलकिट प्रोत्साहन और ऋण सहायता",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://pmvishwakarma.gov.in",
+  "document_url": "https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf",
+  "source_clause": "PM Vishwakarma eligibility on pmvishwakarma.gov.in: The minimum age of the beneficiary should be 18 years on the date of registration; benefits restricted to one member per family (husband, wife and unmarried children); eligible trades include carpenter, blacksmith, goldsmith, potter, cobbler, mason, barber, washerman and tailor. Benefits are loans, a toolkit grant and training stipend, not annual amounts.",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18
+    }
+  ],
+  "documents": [
+    {
+      "code": "artisan_trade_proof",
+      "name_en": "Proof of traditional trade (self-declaration)",
+      "name_hi": "पारंपरिक शिल्प का प्रमाण (स्व-घोषणा)",
+      "where_en": "Self-declaration on the portal; local panchayat or ULB may verify",
+      "where_hi": "पोर्टल पर स्व-घोषणा; स्थानीय पंचायत या नगर निकाय सत्यापन कर सकता है"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "pmvishwakarma.gov.in eligibility (read 2026-11-22): \"The minimum age of the beneficiary should be 18 years on the date of registration.\"; \"The registration and benefits under the Scheme shall be restricted to one member of the family.\"; \"a 'family' is defined as consisting of the husband, wife and unmarried children.\" Eligible trades (18) listed on the page include Carpenter (Suthar), Blacksmith (Lohar), Goldsmith (Sunar), Potter (Kumhaar), Cobbler (Charmakar), Mason (Raajmistri), Barber (Naai), Washerman (Dhobi), Tailor (Darzi) and others. Official benefit text: Enterprise Development Loans Rs 1 lakh and Rs 2 lakh tranches; Toolkit Incentive Rs 15,000 grant; Training Stipend Rs 500 per day. These are not annual amounts, so benefit_inr_per_year stays null. msme.gov.in guidelines PDF was not retrieved (HTTP 403).",
+  "needs_manual_check": [
+    {
+      "hi": "18 पारंपरिक शिल्पों में से किसी एक में हाथ से काम करते हों",
+      "en": "You work by hand in one of the 18 traditional trades"
+    },
+    {
+      "hi": "परिवार से केवल एक सदस्य पंजीकरण करा सकता है",
+      "en": "Only one member of a family can register"
+    }
+  ],
+  "extra_conditions_en": "You must practise one of the listed hand-and-tool trades in the unorganised sector and be working in that trade at registration. Only one member of a family is covered.",
+  "extra_conditions_hi": "आप सूची में दिए गए हाथ-औज़ार वाले पारंपरिक पेशों में से किसी में काम करते हों और पंजीकरण के समय वही काम कर रहे हों। एक परिवार से केवल एक सदस्य को लाभ मिलता है।"
+}

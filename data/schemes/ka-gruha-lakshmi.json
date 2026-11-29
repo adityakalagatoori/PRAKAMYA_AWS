@@ -1,0 +1,66 @@
+{
+  "id": "ka-gruha-lakshmi",
+  "name_en": "Gruha Lakshmi",
+  "name_hi": "गृह लक्ष्मी",
+  "level": "state",
+  "state": "KA",
+  "benefit_text_en": "Rs 2,000 a month by direct transfer to women who head a household on an Antyodaya, BPL or APL ration card.",
+  "benefit_text_hi": "अंत्योदय, BPL या APL राशन कार्ड पर परिवार की मुखिया महिला को हर महीने ₹2,000, सीधे बैंक खाते में।",
+  "benefit_inr_per_year": 24000,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://dwcd.karnataka.gov.in/41/gruhalakshmi-scheme/en",
+  "document_url": "https://dwcd.karnataka.gov.in/uploads/media_to_upload1780137744.pdf",
+  "source_clause": "Karnataka Women and Child Development Department, Gruha Lakshmi scheme (guideline PDF, May 2026; scheme page updated 18 November 2026). Only one woman per family. Gender-minority heads were added by administrative order dated 18 July 2023.",
+  "last_checked": "2026-11-28",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "in",
+      "value": [
+        "female",
+        "other"
+      ]
+    },
+    {
+      "field": "women_headed",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "has_ration_card",
+      "op": "eq",
+      "value": true
+    }
+  ],
+  "documents": [
+    {
+      "code": "ration_card",
+      "name_en": "Ration card (Antyodaya, BPL or APL)",
+      "name_hi": "राशन कार्ड (अंत्योदय, BPL या APL)",
+      "where_en": "Food and Civil Supplies office",
+      "where_hi": "खाद्य एवं नागरिक आपूर्ति कार्यालय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Government order of 6 June 2023 and guidelines of 17 July 2023 were not opened; the 2026 guideline PDF is the source used.",
+  "source_quote": "Women listed as the head of the household in Antyodaya, BPL, or APL ration cards issued by the Department of Food and Civil Supplies are eligible beneficiaries under this scheme.",
+  "needs_manual_check": [
+    {
+      "hi": "आप या आपके पति आयकर दाता या GST रिटर्न फ़ाइल करने वाले न हों",
+      "en": "You and your husband do not pay income tax or file GST returns"
+    },
+    {
+      "hi": "परिवार में केवल एक महिला को लाभ मिलता है",
+      "en": "Only one woman per family receives the benefit"
+    }
+  ],
+  "extra_conditions_en": "You or your husband must not pay income tax or file GST returns. Only one woman per family can apply.",
+  "extra_conditions_hi": "आप या आपके पति आयकर नहीं भरते और GST रिटर्न दाखिल नहीं करते। एक परिवार से केवल एक महिला आवेदन कर सकती है।"
+}

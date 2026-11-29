@@ -1,0 +1,60 @@
+{
+  "id": "tn-kmut",
+  "name_en": "Kalaignar Magalir Urimai Thogai (Tamil Nadu)",
+  "name_hi": "कलैञर मगलिर उरिमै तोगै (तमिलनाडु)",
+  "level": "state",
+  "state": "TN",
+  "benefit_text_en": "Rs 1,000 a month to the woman head of an eligible family",
+  "benefit_text_hi": "पात्र परिवार की महिला मुखिया को हर महीने Rs 1,000",
+  "benefit_inr_per_year": 12000,
+  "income_limit_rs": 249999,
+  "status": "confirmed",
+  "source_url": "https://spc.tn.gov.in",
+  "document_url": "https://spc.tn.gov.in/wp-content/uploads/KMUT_Final.pdf",
+  "source_clause": "Tamil Nadu State Planning Commission, Impact Assessment of Kalaignar Magalir Urimai Thittam, section 1.1 Administrative Details (PDF page 16). This report summarises the Government Order of July 2023; it is not the order itself. Read 2026-11-28. The document list shown is our reading of the conditions, not an official checklist.",
+  "source_quote": "the benefit from KMUT is available only for a female head of the eligible household who has completed 21 years of age and holds a ration card",
+  "last_checked": "2026-11-28",
+  "needs_manual_check": [
+    {
+      "hi": "ज़मीन 5 एकड़ गीली या 10 एकड़ सूखी से कम हो; बिजली खपत प्रति वर्ष 3600 यूनिट से कम हो",
+      "en": "Less than 5 acres wet or 10 acres dry land; electricity use under 3,600 units a year"
+    },
+    {
+      "hi": "परिवार में कोई सरकारी या सार्वजनिक क्षेत्र का कर्मचारी या पेंशनभोगी न हो; आयकर दाता न हो; अपने उपयोग के लिए चार पहिया वाहन न हो",
+      "en": "No government or public-sector employee or pensioner in the family, no income-tax filer, and no four-wheeler for own use"
+    }
+  ],
+  "extra_conditions_en": "Land under 5 acres wetland or 10 acres dry land, and under 3600 units of home electricity a year. Not eligible if anyone in the family is a government, public sector, bank, board, local body or cooperative employee or pensioner, files income tax with income over Rs 2.5 lakh, pays professional tax with income of Rs 2.5 lakh or more, is an elected representative other than a village panchayat ward member, has a four-wheeler for own use, or runs a business with turnover over Rs 50 lakh paying GST.",
+  "extra_conditions_hi": "गीली ज़मीन 5 एकड़ से कम या सूखी ज़मीन 10 एकड़ से कम, और घर की बिजली साल में 3600 यूनिट से कम। पात्र नहीं यदि परिवार में कोई सरकारी, सार्वजनिक उपक्रम, बैंक, बोर्ड, स्थानीय निकाय या सहकारी संस्था का कर्मचारी या पेंशनभोगी हो, Rs 2.5 लाख से अधिक आय पर आयकर रिटर्न भरता हो, Rs 2.5 लाख या अधिक आय पर व्यवसाय कर देता हो, ग्राम पंचायत वार्ड सदस्य के अलावा निर्वाचित प्रतिनिधि हो, निजी उपयोग का चार पहिया वाहन रखता हो, या Rs 50 लाख से अधिक कारोबार वाला GST देने वाला व्यवसाय चलाता हो।",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 21
+    },
+    {
+      "field": "has_ration_card",
+      "op": "eq",
+      "value": true
+    },
+    {
+      "field": "income_annual_rs",
+      "op": "lte",
+      "value": 249999
+    }
+  ],
+  "documents": [
+    {
+      "code": "bpl_or_ration_card",
+      "name_en": "BPL or ration card (family composition)",
+      "name_hi": "बीपीएल या राशन कार्ड (परिवार विवरण)",
+      "where_en": "Food and civil supplies department",
+      "where_hi": "खाद्य एवं नागरिक आपूर्ति विभाग"
+    }
+  ]
+}

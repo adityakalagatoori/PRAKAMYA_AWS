@@ -1,0 +1,143 @@
+/* Scheme message check: glass panel, clay controls, status by shape and text. */
+.scam-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-7);
+}
+
+.scam-hero {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 720px) {
+  .scam-hero { grid-template-columns: 1fr 220px; }
+}
+
+.scam-hero img { width: 100%; max-width: 260px; height: auto; justify-self: center; }
+
+.scam-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line-200);
+  border-radius: 24px;
+  padding: var(--space-5);
+  box-shadow: 0 12px 30px rgba(23, 21, 46, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.scam-panel label { font-weight: 700; }
+
+.scam-panel textarea,
+.scam-panel select {
+  width: 100%;
+  min-height: 48px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink-900);
+  background: var(--ivory-50);
+  border: 2px solid var(--ink-500);
+  border-radius: 16px;
+  padding: var(--space-3);
+  box-sizing: border-box;
+}
+
+.scam-panel textarea { min-height: 140px; resize: vertical; }
+
+.scam-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.scam-note { color: var(--ink-700); font-size: 0.95rem; margin: 0; }
+
+#scam-result { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+#scam-result h4 { margin: var(--space-3) 0 0; }
+
+.scam-banner {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  border-radius: 24px;
+  padding: var(--space-5);
+  border: 3px solid;
+}
+
+.scam-banner .scam-verdict { margin: 0; line-height: 1.35; }
+
+.scam-banner.scam-danger { background: #fde8e8; border-color: #a51d1d; color: #6b0f0f; }
+.scam-banner.scam-caution { background: var(--saffron-100); border-color: var(--saffron-800); color: var(--saffron-800); border-style: dashed; }
+.scam-banner.scam-no_signs { background: #eef0f6; border-color: var(--ink-700); color: var(--ink-900); border-style: dotted; }
+
+/* Shape differs per level so that colour is never the only cue. */
+.scam-mark { flex: 0 0 40px; width: 40px; height: 40px; background: currentColor; }
+.scam-danger .scam-mark { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.scam-caution .scam-mark { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.scam-no_signs .scam-mark { border-radius: 50%; background: transparent; border: 5px solid currentColor; box-sizing: border-box; }
+
+.scam-listen { justify-self: start; min-height: 48px; }
+
+.scam-reasons,
+.scam-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+
+.scam-reason,
+.scam-links li {
+  background: var(--ivory-50);
+  border: 1px solid var(--line-200);
+  border-radius: 16px;
+  padding: var(--space-3) var(--space-4);
+}
+
+.scam-reason.scam-danger { border-left: 8px solid #a51d1d; }
+.scam-reason.scam-caution { border-left: 8px dashed var(--saffron-800); }
+.scam-reason p { margin: var(--space-1) 0 0; }
+
+.scam-links li { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; }
+.scam-links code { overflow-wrap: anywhere; }
+.scam-official { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+.scam-kind { font-weight: 700; }
+
+.scam-help {
+  background: var(--emerald-100);
+  border: 2px solid var(--emerald-700);
+  border-radius: 24px;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.scam-help h4 { margin-top: 0; }
+.scam-help .btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; text-decoration: none; }
+
+.scam-error { background: #fde8e8; border: 2px solid #a51d1d; border-radius: 16px; padding: var(--space-4); color: #6b0f0f; }
+
+.scam-entry {
+  margin: var(--space-5) auto;
+  max-width: 760px;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.scam-entry .btn-primary { min-height: 48px; }
+
+.freshness {
+  max-width: 760px;
+  margin: var(--space-4) auto;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line-200);
+  border-radius: 16px;
+  background: var(--ivory-50);
+  color: var(--ink-700);
+  font-size: 0.95rem;
+}
+
+.freshness p { margin: var(--space-1) 0; }
+
+@media print {
+  #screen-scam, .scam-entry { display: none !important; }
+}
+
+/* Side gutters for the landing entry and strip; smaller art on phones. */
+.scam-entry, .freshness { margin-left: var(--space-4); margin-right: var(--space-4); }
+.scam-entry h2 { margin: 0; line-height: 1.35; }
+.scam-entry p { margin: 0; }
+@media (min-width: 800px) { .scam-entry, .freshness { margin-left: auto; margin-right: auto; } }
+@media (max-width: 719px) { .scam-hero img { max-width: 112px; justify-self: start; } .scam-hero { margin-bottom: var(--space-3); } }

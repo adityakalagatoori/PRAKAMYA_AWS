@@ -1,0 +1,52 @@
+{
+  "id": "gj-namo-lakshmi",
+  "name_en": "Namo Lakshmi Yojana",
+  "name_hi": "नमो लक्ष्मी योजना",
+  "level": "state",
+  "state": "GJ",
+  "benefit_text_en": "Up to Rs 50,000 over Standards 9 to 12: Rs 500 a month for 10 months a year in Std 9-10, plus Rs 10,000 after the Std 10 board exam; Rs 750 a month in Std 11-12, plus Rs 15,000 after the Std 12 board exam.",
+  "benefit_text_hi": "कक्षा 9 से 12 तक कुल ₹50,000 तक: कक्षा 9-10 में साल के 10 महीने ₹500 प्रति माह और कक्षा 10 बोर्ड पास होने पर ₹10,000; कक्षा 11-12 में ₹750 प्रति माह और कक्षा 12 बोर्ड पास होने पर ₹15,000।",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://education.gujarat.gov.in",
+  "document_url": "https://education.gujarat.gov.in/ViewFile?fileName=6sI8ogpuS85RfBKKxEGDRc7TIcNJOUNBL0cmLxBHASH__HASH7MRXtuXTX56wLsVRWo9O4E8AjwCRiCFexKeAvznyPt9b2AhU5VMtXSU7HASH_HASHo1ln0Qy85VnSbJ5H3IFOD38CbCgbWrvQQCRiZKyHdnuAtlPmqXPGA==",
+  "source_clause": "Gujarat Education Department, Government Resolution ED/CEF/e-file/3/2023/5297/CHH dated 12 March 2024, Namo Lakshmi scheme: girls in Std 9-12 in GSHSEB or CBSE recognised schools, with at least 80% average attendance (item 9). Payable alongside other scholarships. Starts 2024-25.",
+  "last_checked": "2026-11-28",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female"
+    }
+  ],
+  "documents": [
+    {
+      "code": "school_certificate",
+      "name_en": "School enrolment or leaving certificate",
+      "name_hi": "स्कूल नामांकन या प्रमाण पत्र",
+      "where_en": "Your school",
+      "where_hi": "आपका स्कूल"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "GR text is in Gujarati and was read from page images; a Gujarati reader should proofread it. Confirmed for 2026-27 by the Development Programme 2026-27 (page 29). No amending GR found, which does not rule one out.",
+  "needs_manual_check": [
+    {
+      "hi": "₹6 लाख आय की सीमा केवल उन छात्राओं पर लागू है जो सरकारी या RTE प्रवेश से नहीं आईं",
+      "en": "The ₹6 lakh income limit applies only to girls who did not come through a government or RTE admission route"
+    },
+    {
+      "hi": "उपस्थिति (attendance) 80% से कम होने पर सहायता रुक जाती है",
+      "en": "Aid stops if attendance falls below 80%"
+    }
+  ],
+  "extra_conditions_en": "You must be in Std 9 to 12 at a GSHSEB or CBSE recognised school, with at least 80% average attendance. If you did not pass Std 8 from a government or aided school, or study under RTE, your family income must be Rs 6 lakh a year or less.",
+  "extra_conditions_hi": "आप GSHSEB या CBSE मान्यता प्राप्त स्कूल में कक्षा 9 से 12 में पढ़ती हों, औसत उपस्थिति 80% से कम न हो। यदि कक्षा 8 सरकारी या अनुदानित स्कूल से पास नहीं की या RTE के तहत नहीं पढ़ीं, तो परिवार की सालाना आय ₹6 लाख या कम होनी चाहिए।"
+}

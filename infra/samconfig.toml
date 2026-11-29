@@ -1,0 +1,22 @@
+# SAM CLI configuration. Contains no account IDs, emails or secrets.
+# Used by scripts/deploy.sh via --config-file infra/samconfig.toml.
+# Optional overrides (for example BudgetEmail) come from environment variables
+# in deploy.sh, never from this file.
+
+version = 0.1
+
+[default.global.parameters]
+stack_name = "sarkari-saathi"
+region = "ap-southeast-2"
+
+[default.build.parameters]
+cached = true
+parallel = true
+
+[default.deploy.parameters]
+stack_name = "sarkari-saathi"
+region = "ap-southeast-2"
+capabilities = "CAPABILITY_IAM"
+resolve_s3 = true
+confirm_changeset = false
+fail_on_empty_changeset = false

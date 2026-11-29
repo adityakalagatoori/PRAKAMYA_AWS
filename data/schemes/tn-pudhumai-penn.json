@@ -1,0 +1,45 @@
+{
+  "id": "tn-pudhumai-penn",
+  "name_en": "Pudhumai Penn higher education assistance (Tamil Nadu)",
+  "name_hi": "पुदुमै पेण उच्च शिक्षा सहायता (तमिलनाडु)",
+  "level": "state",
+  "state": "TN",
+  "benefit_text_en": "Rs 1,000 a month for girl students while in higher education",
+  "benefit_text_hi": "उच्च शिक्षा के दौरान छात्राओं को हर महीने Rs 1,000",
+  "benefit_inr_per_year": 12000,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn",
+  "document_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_pn_2026_27.pdf",
+  "source_clause": "Tamil Nadu Social Welfare and Women Empowerment Department, Policy Note 2026-27, section 1.1.5 Financial Support to pursue higher education. Read 2026-11-28. The Rs 1,000 is monthly while studying. The document list shown is our reading of the condition, not an official checklist.",
+  "source_quote": "financial assistance of Rs.1,000 is provided to female students who pursued education in Government and Government-aided schools in Tamil Medium from Class VI to XII.",
+  "last_checked": "2026-11-28",
+  "needs_manual_check": [
+    {
+      "hi": "सरकारी या सरकारी-सहायता प्राप्त स्कूल में तमिल माध्यम से कक्षा 6 से 12 पढ़ी हों",
+      "en": "Studied in a government or aided Tamil-medium school, classes 6 to 12"
+    },
+    {
+      "hi": "केवल पहली उच्च शिक्षा के दौरान; दूसरी डिग्री पर लागू नहीं",
+      "en": "Only during the first higher education course; not for a second degree"
+    }
+  ],
+  "extra_conditions_en": "Only for students who studied Classes VI to XII in Tamil medium in Government or Government-aided schools and are in higher education. There is no family income limit.",
+  "extra_conditions_hi": "केवल उन छात्राओं के लिए जिन्होंने कक्षा 6 से 12 तक सरकारी या सरकारी सहायता प्राप्त स्कूल में तमिल माध्यम से पढ़ाई की और अब उच्च शिक्षा में हैं। परिवार की आय की कोई सीमा नहीं।",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female"
+    }
+  ],
+  "documents": [
+    {
+      "code": "tn_school_study",
+      "name_en": "Proof of Tamil-medium study in Classes VI to XII",
+      "name_hi": "कक्षा 6 से 12 तक तमिल माध्यम में पढ़ाई का प्रमाण",
+      "where_en": "Your school",
+      "where_hi": "आपका स्कूल"
+    }
+  ]
+}

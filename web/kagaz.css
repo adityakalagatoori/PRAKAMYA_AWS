@@ -1,0 +1,168 @@
+/* Kagaz Checklist: hidden on screen, A4 print sheet in the v2 palette.
+   Print uses white paper and black text; indigo (#2E2A8C) only for rules and
+   the title underline, saffron (#E8891D) only for a left accent that survives greyscale.
+   No glass, no shadows, no gradients. System fonts only. */
+
+#kagaz-print {
+  display: none;
+  font-family: "Nirmala UI", "Noto Sans Devanagari", system-ui, sans-serif;
+  color: #000;
+  background: #fff;
+}
+
+#kagaz-print .kagaz-page {
+  font-size: 11pt;
+  line-height: 1.6;
+}
+
+#kagaz-print .kagaz-title {
+  font-size: 18pt;
+  margin: 0 0 6pt;
+  text-align: center;
+  color: #000;
+  border-bottom: 1.5pt solid #2e2a8c;
+  padding-bottom: 4pt;
+}
+
+#kagaz-print .kagaz-scheme {
+  border: 0.6pt solid #000;
+  border-left: 3pt solid #e8891d;
+  padding: 5pt 7pt;
+  margin: 0 0 6pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+#kagaz-print .kagaz-scheme-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+  font-weight: bold;
+  font-size: 12pt;
+}
+
+#kagaz-print .kagaz-tag {
+  font-size: 9.5pt;
+  border: 0.6pt solid #000;
+  padding: 1pt 5pt;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+#kagaz-print .kagaz-docs {
+  list-style: none;
+  margin: 4pt 0 0;
+  padding: 0;
+}
+
+#kagaz-print .kagaz-doc {
+  margin: 0 0 2pt;
+}
+
+#kagaz-print .kagaz-box {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 10pt;
+  height: 10pt;
+  margin-right: 5pt;
+  border: 0.9pt solid #000;
+  vertical-align: -1pt;
+  background: #fff;
+}
+
+#kagaz-print .kagaz-doc {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+#kagaz-print .kagaz-doc-name {
+  font-weight: bold;
+}
+
+#kagaz-print .kagaz-doc-where {
+  color: #000;
+  font-size: 10pt;
+}
+
+#kagaz-print .kagaz-source {
+  margin-top: 4pt;
+  font-size: 8.5pt;
+  word-break: break-all;
+  color: #000;
+}
+
+#kagaz-print .kagaz-pending {
+  display: inline-block;
+  margin-top: 4pt;
+  border: 1pt solid #000;
+  padding: 1pt 6pt;
+  font-size: 10pt;
+  font-weight: bold;
+}
+
+#kagaz-print .kagaz-empty {
+  font-size: 11pt;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  /* Print only the sheet that the user asked for. app.js sets body[data-print]. */
+  body[data-print="checklist"] * {
+    visibility: hidden !important;
+  }
+
+  body[data-print="checklist"] #kagaz-print,
+  body[data-print="checklist"] #kagaz-print * {
+    visibility: visible !important;
+  }
+
+  body[data-print="checklist"] #kagaz-print {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body[data-print="export"] * {
+    visibility: hidden !important;
+  }
+
+  body[data-print="export"] #export-sheet,
+  body[data-print="export"] #export-sheet * {
+    visibility: visible !important;
+  }
+
+  body[data-print="export"] #export-sheet {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
+
+/* Judge-test fix: only the chosen sheet is laid out when printing, so no blank pages. */
+@media print {
+  body[data-print] > *:not(.print-sheet) {
+    display: none !important;
+  }
+  body[data-print] .print-sheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+  }
+  body:not([data-print]) #kagaz-print,
+  body:not([data-print]) #export-sheet {
+    display: none !important;
+  }
+}

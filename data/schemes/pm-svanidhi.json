@@ -1,0 +1,35 @@
+{
+  "id": "pm-svanidhi",
+  "name_en": "PM SVANidhi",
+  "name_hi": "प्रधानमंत्री स्वनिधि योजना",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Collateral-free working capital loan for street vendors in three tranches (Rs 15,000, Rs 25,000 and Rs 50,000)",
+  "benefit_text_hi": "रेहड़ी-पटरी विक्रेताओं के लिए बिना गिरवी तीन चरणों में कार्यशील पूंजी ऋण (15,000, 25,000 और 50,000 रुपये)",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://pmsvanidhi.mohua.gov.in",
+  "document_url": "https://www.cgtmse.in/Default/ViewFile/?id=1767027845598_Loan+Operational+Guidelines+-+16.09.2025(Annexure+-II).pdf&path=Circular",
+  "source_clause": "PM SVANidhi Loan Operational Guidelines (Annexure-II), 16.09.2025, Ministry of Housing and Urban Affairs: section 3 Target Beneficiaries, loan tranches in Annexure 1 (Rs 15,000 for 12 months, Rs 25,000 for 18 months, Rs 50,000 for 36 months). These are loans, not annual benefits.",
+  "source_quote": "SVs who possess a valid Letter of Recommendation (LoR) or Certificate of Vending (CoV) or Identity Card (ID Card) issued by the Urban Local Bodies (ULBs)/ Town Vending Committees (TVCs)",
+  "last_checked": "2026-11-22",
+  "rules": [],
+  "documents": [
+    {
+      "code": "vending_certificate",
+      "name_en": "Letter of Recommendation, Certificate of Vending or ID card from urban local body",
+      "name_hi": "नगर निकाय द्वारा जारी अनुशंसा पत्र, विक्रेता प्रमाण पत्र या पहचान पत्र",
+      "where_en": "Urban local body (ULB) or Town Vending Committee (TVC) office; for census towns and peri-urban areas, the Block Development Office",
+      "where_hi": "नगर निकाय (ULB) या टाउन वेंडिंग कमेटी (TVC) कार्यालय; जनगणना कस्बों और परि-शहरी क्षेत्रों के लिए खंड विकास कार्यालय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "PM SVANidhi Loan Operational Guidelines (Annexure-II), dated 16.09.2025 (restructured scheme), Ministry of Housing and Urban Affairs, section 3 Target Beneficiaries, and Annexure 1 for tranche amounts (1st Rs 15,000 for 12 months; 2nd Rs 25,000 for 18 months; 3rd Rs 50,000 for 36 months). Read 2026-11-22 from the uploaded PDF (Loan Operational Guidelines - 16.09.2025(Annexure -II).pdf). The loan amounts are loans, not annual benefits, so benefit_inr_per_year stays null. The 2020 rule (urban vendors on or before 24 March 2020) is superseded."
+}

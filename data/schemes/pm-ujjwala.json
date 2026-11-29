@@ -1,0 +1,58 @@
+{
+  "id": "pm-ujjwala",
+  "name_en": "PM Ujjwala Yojana",
+  "name_hi": "प्रधानमंत्री उज्ज्वला योजना",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "LPG connection for adult women of poor households",
+  "benefit_text_hi": "गरीब परिवारों की वयस्क महिलाओं को एलपीजी कनेक्शन",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://pmuy.gov.in",
+  "document_url": "https://www.pmuy.gov.in/ujjwala2.html",
+  "source_clause": "Pradhan Mantri Ujjwala Yojana eligibility on pmuy.gov.in: the applicant must be a woman aged 18 or over, and The adult woman must belong to a poor household based on a deprivation declaration. The page states no income limit.",
+  "source_quote": "The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "gender",
+      "op": "eq",
+      "value": "female"
+    },
+    {
+      "field": "age",
+      "op": "gte",
+      "value": 18
+    }
+  ],
+  "documents": [
+    {
+      "code": "bpl_or_ration_card",
+      "name_en": "BPL or ration card (family composition)",
+      "name_hi": "बीपीएल या राशन कार्ड (परिवार संरचना)",
+      "where_en": "Food and civil supplies department",
+      "where_hi": "खाद्य एवं नागरिक आपूर्ति विभाग"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "pmuy.gov.in eligibility (read 2026-11-22): \"The applicant must be a woman who has attained 18 years of age.\"; \"The adult woman must belong to a poor household based on submission of a deprivation declaration (as per prescribed format).\" The page states no income limit. Ration card and bank passbook entries in documents are not verified against the official page.",
+  "needs_manual_check": [
+    {
+      "hi": "परिवार गरीब हो, यह गरीबी घोषणा (deprivation declaration) से तय होता है",
+      "en": "The household is poor, as shown by the deprivation declaration"
+    },
+    {
+      "hi": "परिवार में पहले से कोई LPG कनेक्शन न हो",
+      "en": "No other LPG connection exists in the household"
+    }
+  ],
+  "extra_conditions_en": "The household must be poor, shown by the deprivation declaration. No other LPG connection from any oil company may exist in the same household.",
+  "extra_conditions_hi": "परिवार गरीब होना चाहिए, जिसे गरीबी की घोषणा (deprivation declaration) से दिखाया जाता है। घर में किसी और कंपनी का LPG कनेक्शन नहीं होना चाहिए।"
+}

@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.execute-api.ap-southeast-2.amazonaws.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="description" content="सरकारी साथी / Sarkari Saathi: government scheme eligibility helper. Nothing is saved on the server.">
+<meta name="color-scheme" content="light">
+<title>सरकारी साथी / Sarkari Saathi</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand-mark.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="scam.css">
+<link rel="stylesheet" href="kagaz.css">
+<link rel="stylesheet" href="dastavez.css">
+<link rel="stylesheet" href="saaf.css">
+<link rel="stylesheet" href="history.css">
+<link rel="stylesheet" href="precheck.css">
+</head>
+<body>
+<div class="app-shell">
+
+<a class="skip-link" href="#main"><span data-i18n="skip">मुख्य सामग्री पर जाएँ</span></a>
+
+<header class="topbar no-print">
+  <p class="brand">
+    <span class="brand-mark" aria-hidden="true"><img src="assets/brand-mark.svg" alt="" width="40" height="40"></span>
+    <span data-i18n="app_title">सरकारी साथी</span>
+  </p>
+  <div class="lang-switch">
+    <select id="lang-select" aria-label="भाषा / Language" translate="no">
+      <option value="hi" lang="hi">हिंदी</option>
+      <option value="en" lang="en">English</option>
+      <option value="te" lang="te">తెలుగు</option>
+      <option value="ta" lang="ta">தமிழ்</option>
+      <option value="kn" lang="kn">ಕನ್ನಡ</option>
+      <option value="bn" lang="bn">বাংলা</option>
+      <option value="ml" lang="ml">മലയാളം</option>
+      <option value="gu" lang="gu">ગુજરાતી</option>
+    </select>
+  </div>
+</header>
+
+<p class="mt-note">Machine translation, not yet checked by a native speaker.</p>
+
+<main id="main" tabindex="-1">
+
+  <!-- 1. Landing -->
+  <section id="screen-landing" class="screen" aria-labelledby="h-hero">
+    <section class="hero section-dark">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow">केवल सूचना के लिए</p>
+        <h1 id="h-hero" tabindex="-1" data-i18n="hero_title">आपके परिवार के लिए संभावित सरकारी योजनाएँ खोजें</h1>
+        <p class="hero-lead" data-i18n="hero_lead">अपने परिवार की कुछ बातें बताइए। हम बताएँगे कौन सी योजनाएँ आप पर लागू हो सकती हैं और उनके लिए कौन से दस्तावेज़ जाँचने हैं।</p>
+        <ul class="trust-list" data-bi-aria-hi="भरोसा" data-bi-aria-en="Trust" aria-label="भरोसा">
+          <li class="trust-chip"><span class="i18n-hi">आधार नहीं माँगा जाता</span><span class="i18n-en">No Aadhaar asked</span></li>
+          <li class="trust-chip"><span class="i18n-hi">सर्वर पर कुछ सेव नहीं होता</span><span class="i18n-en">Nothing stored on our server</span></li>
+          <li class="trust-chip"><span class="i18n-hi">केवल सूचना के लिए</span><span class="i18n-en">For information only</span></li>
+        </ul>
+        <div class="hero-actions">
+          <button type="button" id="start-profile" class="btn-primary" data-i18n="hero_start">परिवार की प्रोफ़ाइल शुरू करें</button>
+          <a class="btn-secondary" href="#how" data-i18n="hero_how">यह कैसे काम करता है</a>
+          <button type="button" id="hero-scam" class="btn-secondary"><span class="i18n-hi" lang="hi">संदेश की जाँच करें</span><span class="i18n-en" lang="en">Check a message</span></button>
+        </div>
+      </div>
+      <figure class="hero-stage">
+        <div class="card-holo hero-glass">
+          <img class="hero-art" src="assets/hero-household.svg" alt="" width="640" height="480">
+        </div>
+      </figure>
+    </section>
+
+    <div class="scam-entry">
+      <h2><span class="i18n-hi" lang="hi">योजना वाला संदेश मिला? पहले जाँचें</span><span class="i18n-en" lang="en">Got a message about a scheme? Check it first</span></h2>
+      <p><span class="i18n-hi" lang="hi">OTP, पैसे या ऐप माँगने वाले ठगी के संकेत पहचानें।</span><span class="i18n-en" lang="en">Spot warning signs such as requests for an OTP, money or an app.</span></p>
+      <button type="button" id="open-scam" class="btn-primary"><span class="i18n-hi" lang="hi">संदेश की जाँच करें</span><span class="i18n-en" lang="en">Check a message</span></button>
+      <button type="button" id="open-precheck" class="btn-secondary"><span class="i18n-hi" lang="hi">नाम मिलाकर देखें</span><span class="i18n-en" lang="en">Check names before you apply</span></button>
+    </div>
+    <div class="freshness" id="freshness" hidden></div>
+    <!-- Source check history: history.js fills this from GET /history. -->
+    <section class="check-history no-print" id="check-history" aria-labelledby="h-history" hidden></section>
+
+    <section id="how" class="how" aria-labelledby="h-how">
+      <p class="eyebrow"><span class="i18n-hi">तीन आसान कदम</span><span class="i18n-en">Three simple steps</span></p>
+      <h2 id="h-how" data-i18n="how_title">यह कैसे काम करता है</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-art"><img src="assets/emblem-documents.svg" alt="" width="96" height="96"></div>
+          <h3 data-i18n="how1_title">1. परिवार की जानकारी</h3>
+          <p data-i18n="how1_body">लिंग, उम्र, क्षेत्र, ज़मीन, आय और दस्तावेज़। हर सवाल वैकल्पिक है, केवल आय ज़रूरी है।</p>
+        </li>
+        <li class="step">
+          <div class="step-art"><img src="assets/emblem-income.svg" alt="" width="96" height="96"></div>
+          <h3 data-i18n="how2_title">2. संभावित योजनाएँ</h3>
+          <p data-i18n="how2_body">योजनाएँ तीन समूहों में: संभावित, दस्तावेज़ जाँचें, और पात्र नहीं।</p>
+        </li>
+        <li class="step">
+          <div class="step-art"><img src="assets/emblem-housing.svg" alt="" width="96" height="96"></div>
+          <h3 data-i18n="how3_title">3. स्रोत जाँचें</h3>
+          <p data-i18n="how3_body">हर योजना के साथ आधिकारिक स्रोत और सत्यापन की स्थिति दिखती है। अंतिम निर्णय आधिकारिक विभाग का होता है।</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="privacy-band" aria-labelledby="h-privacy">
+      <div class="privacy-inner">
+        <p class="eyebrow"><span class="i18n-hi">गोपनीयता</span><span class="i18n-en">Privacy</span></p>
+        <h2 id="h-privacy"><span class="i18n-hi">आपकी जानकारी आपके पास रहती है</span><span class="i18n-en">Your information stays with you</span></h2>
+        <ul class="privacy-list">
+          <li data-i18n="notice_1">यह ऐप आपकी जानकारी सर्वर पर सेव नहीं करता। आप चाहें तो अपने नतीजे की फ़ाइल अपने फ़ोन में डाउनलोड कर सकते हैं।</li>
+          <li data-i18n="notice_2">आधार, PAN, राशन कार्ड या बैंक खाता नंबर न डालें।</li>
+          <li data-i18n="about_nature">हर योजना के नियम उसके आधिकारिक स्रोत और स्थिति (सत्यापित या सत्यापन बाकी) के साथ दिखाए जाते हैं। नतीजा केवल सूचना है, सरकारी निर्णय नहीं।</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <!-- 2. Consent (works without JS for the notice) -->
+  <section id="screen-consent" class="screen consent" aria-labelledby="h-consent" hidden>
+    <h2 id="h-consent" class="screen-title" tabindex="-1" data-i18n="consent_title">सूचना</h2>
+    <div class="consent-card card-glass">
+      <ul class="privacy-list privacy-list-ink">
+        <li data-i18n="notice_1">यह ऐप आपकी जानकारी सर्वर पर सेव नहीं करता। आप चाहें तो अपने नतीजे की फ़ाइल अपने फ़ोन में डाउनलोड कर सकते हैं।</li>
+        <li data-i18n="notice_2">आधार, PAN, राशन कार्ड या बैंक खाता नंबर न डालें।</li>
+      </ul>
+    </div>
+    <section class="about-card" aria-labelledby="h-about">
+      <h3 id="h-about" data-i18n="about_title">इस वेबसाइट के बारे में</h3>
+      <p data-i18n="about_problem">समस्या: पात्र लोगों को अक्सर सरकारी योजनाएँ नहीं मिलतीं, क्योंकि उन्हें पता नहीं होता कि कोई योजना उन पर लागू होती है, या आवेदन करने के साधन नहीं होते।</p>
+      <p data-i18n="about_impact">अपेक्षित प्रभाव: जिन लोगों को योजना मिल सकती है, वे देख सकें कि कौन सी योजनाएँ उन पर लागू हो सकती हैं और कौन से दस्तावेज़ जाँचने हैं। CAG रिपोर्ट संख्या 10, 2023 के अनुसार, 11 राज्यों और केंद्र शासित प्रदेशों में 92,602 पात्र लाभार्थियों को पेंशन की स्वीकृति और भुगतान में देरी के कारण कुल ₹61.71 करोड़ कम मिला। ऐसे बाहर रह गए लोगों की संख्या ज्ञात नहीं है।</p>
+      <p data-i18n="about_nature">हर योजना के नियम उसके आधिकारिक स्रोत और स्थिति (सत्यापित या सत्यापन बाकी) के साथ दिखाए जाते हैं। नतीजा केवल सूचना है, सरकारी निर्णय नहीं।</p>
+    </section>
+    <div class="consent-actions">
+      <button type="button" id="consent-back" class="btn-ghost" data-i18n="back">वापस</button>
+      <button type="button" id="consent-continue" class="btn-primary" data-i18n="consent_continue">जारी रखें</button>
+    </div>
+    <noscript><p class="card">इस ऐप के लिए जावास्क्रिप्ट चाहिए। / This app needs JavaScript.</p></noscript>
+  </section>
+
+  <!-- 3. Household profile workspace (continuous; sections stay editable and results can be opened at any time) -->
+  <section id="screen-profile" class="screen profile-screen" aria-labelledby="h-profile" hidden>
+    <header class="profile-head">
+      <p class="eyebrow"><span class="i18n-hi">परिवार प्रोफ़ाइल</span><span class="i18n-en">Household profile</span></p>
+      <h2 id="h-profile" class="screen-title" tabindex="-1" data-i18n="profile_heading">परिवार की प्रोफ़ाइल</h2>
+      <p class="muted profile-intro" data-i18n="profile_intro">आय के अलावा सब वैकल्पिक है। आप कभी भी बदल सकते हैं। कुछ भी सेव नहीं होता।</p>
+    </header>
+
+    <div class="workspace">
+      <nav class="section-rail" aria-label="प्रोफ़ाइल अनुभाग / Profile sections" data-i18n-aria="rail_label">
+        <a class="rail-item" href="#sec-about" aria-current="page" data-state="empty"><span class="rail-num" aria-hidden="true">01</span><span class="rail-label" data-i18n="sec_about">बारे में</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-family" data-state="empty"><span class="rail-num" aria-hidden="true">02</span><span class="rail-label" data-i18n="sec_family">परिवार और शिक्षा</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-residence" data-state="empty"><span class="rail-num" aria-hidden="true">03</span><span class="rail-label" data-i18n="sec_residence">निवास</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-land" data-state="empty"><span class="rail-num" aria-hidden="true">04</span><span class="rail-label" data-i18n="sec_land">भूमि और खेती</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-documents" data-state="empty"><span class="rail-num" aria-hidden="true">05</span><span class="rail-label" data-i18n="sec_documents">दस्तावेज़</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-income" data-state="empty"><span class="rail-num" aria-hidden="true">06</span><span class="rail-label" data-i18n="sec_income">आय</span><span class="rail-meter" aria-hidden="true"></span></a>
+        <a class="rail-item" href="#sec-scheme" data-state="none"><span class="rail-num" aria-hidden="true">07</span><span class="rail-label" data-i18n="sec_scheme">योजना-विशेष</span><span class="rail-meter" aria-hidden="true"></span></a>
+      </nav>
+
+      <form id="profile-form" class="profile-form" novalidate>
+        <div id="form-error" class="error-summary" role="alert" hidden></div>
+
+        <section class="section-card" id="sec-about" aria-labelledby="h-sec-about">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-health.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">01</p>
+              <h2 id="h-sec-about" data-i18n="sec_about_h">बारे में</h2>
+              <p class="sec-why small"><span class="i18n-hi">उम्र और वर्ग से कुछ योजनाओं की पात्रता और प्राथमिकता तय होती है।</span><span class="i18n-en">Age and category decide eligibility and priority for some schemes.</span></p>
+            </div>
+          </header>
+          <fieldset class="q">
+            <legend data-i18n="gender_legend">लिंग</legend>
+            <p class="q-why small"><span class="i18n-hi">कुछ योजनाएँ लिंग के आधार पर प्राथमिकता देती हैं।</span><span class="i18n-en">Some schemes give priority by gender.</span></p>
+            <div class="chip-row">
+              <button type="button" class="chip" data-group="gender" data-value="male" aria-pressed="false" data-i18n="gender_male">पुरुष</button>
+              <button type="button" class="chip" data-group="gender" data-value="female" aria-pressed="false" data-i18n="gender_female">महिला</button>
+              <button type="button" class="chip" data-group="gender" data-value="other" aria-pressed="false" data-i18n="gender_other">अन्य</button>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend data-i18n="category_legend">वर्ग</legend>
+            <p class="q-why small"><span class="i18n-hi" data-i18n="category_note">वैकल्पिक, स्व-घोषित</span><span class="i18n-en">Optional, self-declared. Some scholarships and schemes depend on it.</span></p>
+            <div class="chip-row">
+              <button type="button" class="chip" data-group="category" data-value="general" aria-pressed="false" data-i18n="cat_general">सामान्य</button>
+              <button type="button" class="chip" data-group="category" data-value="sc" aria-pressed="false" data-i18n="cat_sc">अनुसूचित जाति (SC)</button>
+              <button type="button" class="chip" data-group="category" data-value="st" aria-pressed="false" data-i18n="cat_st">अनुसूचित जनजाति (ST)</button>
+              <button type="button" class="chip" data-group="category" data-value="obc" aria-pressed="false" data-i18n="cat_obc">अन्य पिछड़ा वर्ग (OBC)</button>
+              <button type="button" class="chip" data-group="category" data-value="ews" aria-pressed="false" data-i18n="cat_ews">ईडब्ल्यूएस (EWS)</button>
+              <button type="button" class="chip" data-group="category" data-value="other" aria-pressed="false" data-i18n="cat_other">अन्य</button>
+            </div>
+          </fieldset>
+          <div class="field q">
+            <label for="age" data-i18n="age_label">उम्र (वर्ष)</label>
+            <p class="q-why small"><span class="i18n-hi">आयु-सीमा वाली योजनाएँ इसी से जाँची जाती हैं।</span><span class="i18n-en">Schemes with an age limit are checked against this.</span></p>
+            <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" step="1" aria-describedby="age-hint">
+            <p id="age-hint" class="small muted" data-i18n="age_hint">0 से 120 के बीच पूरी संख्या</p>
+          </div>
+        </section>
+
+        <section class="section-card" id="sec-family" aria-labelledby="h-sec-family">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-education.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">02</p>
+              <h2 id="h-sec-family" data-i18n="sec_family_h">परिवार</h2>
+              <p class="sec-why small" data-i18n="family_note">शिक्षा की जानकारी इस संस्करण में नहीं भेजी जाती। केवल परिवार से जुड़े प्रश्न पूछे जाते हैं।</p>
+            </div>
+          </header>
+          <fieldset class="q">
+            <legend data-i18n="women_legend">महिला-मुखिया परिवार?</legend>
+            <p class="q-why small"><span class="i18n-hi">महिला-मुखिया परिवारों को कुछ योजनाओं में प्राथमिकता मिलती है।</span><span class="i18n-en">Women-headed households get priority in some schemes.</span></p>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" data-group="women_headed" data-value="true" aria-pressed="false"><span data-i18n="yes">हाँ</span></button>
+              <button type="button" class="choice-card" data-group="women_headed" data-value="false" aria-pressed="false"><span data-i18n="no">नहीं</span></button>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="section-card" id="sec-residence" aria-labelledby="h-sec-residence">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-housing.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">03</p>
+              <h2 id="h-sec-residence" data-i18n="sec_residence_h">निवास</h2>
+              <p class="sec-why small"><span class="i18n-hi">गाँव या शहर से लागू होने वाली योजनाएँ अलग होती हैं।</span><span class="i18n-en">Rural and urban schemes differ, so we ask where you live.</span></p>
+            </div>
+          </header>
+          <div class="field q">
+            <label for="state" data-i18n="state_label">राज्य या केंद्र शासित प्रदेश (वैकल्पिक)</label>
+            <select id="state" name="state">
+              <option value="" data-i18n="state_none">चुना नहीं</option>
+            </select>
+          </div>
+          <fieldset class="q">
+            <legend data-i18n="area_legend">क्षेत्र</legend>
+            <p class="q-why small"><span class="i18n-hi">ग्रामीण और शहरी योजनाओं की शर्तें अलग हैं।</span><span class="i18n-en">Rural and urban rules are different.</span></p>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" data-group="area" data-value="rural" aria-pressed="false"><span data-i18n="area_rural">गाँव</span></button>
+              <button type="button" class="choice-card" data-group="area" data-value="urban" aria-pressed="false"><span data-i18n="area_urban">शहर</span></button>
+            </div>
+          </fieldset>
+          <fieldset class="q">
+            <legend data-i18n="ration_legend">क्या राशन कार्ड है?</legend>
+            <p class="q-why small"><span class="i18n-hi">राशन कार्ड कई कल्याण योजनाओं का आधार है।</span><span class="i18n-en">A ration card is the base for many welfare schemes.</span></p>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" data-group="has_ration_card" data-value="true" aria-pressed="false"><span data-i18n="yes">हाँ</span></button>
+              <button type="button" class="choice-card" data-group="has_ration_card" data-value="false" aria-pressed="false"><span data-i18n="no">नहीं</span></button>
+            </div>
+          </fieldset>
+          <div class="reveal" id="reveal-ration" hidden>
+            <p class="reveal-q" data-i18n="reveal_ration_q">क्या आपके पास बीपीएल या राशन कार्ड की प्रति है?</p>
+            <button type="button" class="toggle" data-reveal="bpl_or_ration_card" aria-pressed="false"><span data-i18n="reveal_have">हाँ, मेरे पास है</span></button>
+          </div>
+        </section>
+
+        <section class="section-card" id="sec-land" aria-labelledby="h-sec-land">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-land.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">04</p>
+              <h2 id="h-sec-land" data-i18n="sec_land_h">भूमि और खेती</h2>
+              <p class="sec-why small"><span class="i18n-hi">भूमि-स्वामित्व कृषि योजनाओं की मुख्य शर्त है।</span><span class="i18n-en">Land ownership is the main condition for farm schemes.</span></p>
+            </div>
+          </header>
+          <fieldset class="q">
+            <legend data-i18n="owns_land_legend">क्या आपके पास ज़मीन है?</legend>
+            <p class="q-why small"><span class="i18n-hi">परिवार के नाम पर खेती की ज़मीन होने से पात्रता बदलती है।</span><span class="i18n-en">Farmland in the family name changes eligibility.</span></p>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" data-group="owns_land" data-value="true" aria-pressed="false"><span data-i18n="yes">हाँ</span></button>
+              <button type="button" class="choice-card" data-group="owns_land" data-value="false" aria-pressed="false"><span data-i18n="no">नहीं</span></button>
+            </div>
+          </fieldset>
+          <div class="reveal" id="reveal-land" hidden>
+            <p class="reveal-q" data-i18n="reveal_land_q">क्या आपके पास भूमि अभिलेख (खतौनी) है?</p>
+            <button type="button" class="toggle" data-reveal="land_record" aria-pressed="false"><span data-i18n="reveal_have">हाँ, मेरे पास है</span></button>
+          </div>
+        </section>
+
+        <section class="section-card" id="sec-documents" aria-labelledby="h-sec-documents">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-documents.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">05</p>
+              <h2 id="h-sec-documents" data-i18n="sec_documents_h">दस्तावेज़</h2>
+              <p class="sec-why small"><span class="i18n-hi">दस्तावेज़ बताते हैं कि आवेदन से पहले क्या जुटाना होगा।</span><span class="i18n-en">Documents show what to gather before you apply.</span></p>
+            </div>
+          </header>
+          <fieldset class="q">
+            <legend data-i18n="docs_legend">आपके पास कौन से दस्तावेज़ हैं?</legend>
+            <p class="q-why small"><span class="i18n-hi">जिन योजनाओं के लिए ऐसा दस्तावेज़ चाहिए जो आपके पास नहीं है, वे उसे कमी के रूप में दिखाएँगी।</span><span class="i18n-en">Schemes needing a document you lack will list it as missing.</span></p>
+            <div id="docs" class="doc-grid"></div>
+          </fieldset>
+          <fieldset class="q">
+            <legend data-i18n="bank_legend">क्या बैंक खाता है?</legend>
+            <p class="q-why small"><span class="i18n-hi">सीधे लाभ बैंक खाते में आता है।</span><span class="i18n-en">Direct benefits are paid into a bank account.</span></p>
+            <div class="choice-grid">
+              <button type="button" class="choice-card" data-group="has_bank_account" data-value="true" aria-pressed="false"><span data-i18n="yes">हाँ</span></button>
+              <button type="button" class="choice-card" data-group="has_bank_account" data-value="false" aria-pressed="false"><span data-i18n="no">नहीं</span></button>
+            </div>
+          </fieldset>
+          <div class="reveal" id="reveal-bank" hidden>
+            <p class="reveal-q" data-i18n="reveal_bank_q">क्या आपके पास बैंक पासबुक है?</p>
+            <button type="button" class="toggle" data-reveal="bank_passbook" aria-pressed="false"><span data-i18n="reveal_have">हाँ, मेरे पास है</span></button>
+          </div>
+        </section>
+
+        <section class="section-card" id="sec-income" aria-labelledby="h-sec-income">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-income.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">06 <span class="req-tag"><span class="i18n-hi">आवश्यक</span><span class="i18n-en">Required</span></span></p>
+              <h2 id="h-sec-income" data-i18n="sec_income_h">आय</h2>
+              <p class="sec-why small" data-i18n="income_why">आय ज़रूरी है। इसी से आय-सीमा वाली योजनाएँ जाँची जाती हैं।</p>
+            </div>
+          </header>
+          <div class="field q">
+            <label for="income" data-i18n="income_label">सालाना आय (₹)</label>
+            <input id="income" name="income" type="text" inputmode="numeric" autocomplete="off" required aria-required="true" aria-describedby="income-hint income-echo">
+            <p id="income-hint" class="small muted" data-i18n="income_hint">0 से 10,00,00,000 तक पूरी संख्या</p>
+            <p id="income-echo" class="small" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="section-card" id="sec-scheme" aria-labelledby="h-sec-scheme">
+          <header class="sec-head">
+            <img class="sec-emblem" src="assets/emblem-health.svg" alt="" width="72" height="72">
+            <div class="sec-titles">
+              <p class="sec-index" aria-hidden="true">07</p>
+              <h2 id="h-sec-scheme" data-i18n="sec_scheme_h">योजना-विशेष</h2>
+              <p class="sec-why small" data-i18n="scheme_note">अपने राज्य की योजनाएँ भी जाँचने के लिए "निवास" में राज्य चुनें। अभी केवल तमिलनाडु की राज्य योजनाएँ जोड़ी गई हैं।</p>
+            </div>
+          </header>
+          <div class="reveal" id="reveal-caste" hidden>
+            <p class="reveal-q" data-i18n="reveal_caste_q">SC या ST वर्ग की छात्रवृत्ति के लिए: क्या आपके पास जाति प्रमाण पत्र है?</p>
+            <button type="button" class="toggle" data-reveal="caste_certificate" aria-pressed="false"><span data-i18n="reveal_have">हाँ, मेरे पास है</span></button>
+          </div>
+          <div class="sec-actions">
+            <button type="button" id="guided-start-2" class="btn-secondary" data-i18n="guided_btn">निर्देशित प्रश्न</button>
+          </div>
+        </section>
+      </form>
+
+      <aside class="summary-panel" aria-labelledby="h-summary">
+        <div class="sum-top">
+          <div class="progress-ring" id="progress-ring" aria-hidden="true"><span id="progress-text">0%</span></div>
+          <div class="sum-meta">
+            <h2 id="h-summary" data-i18n="summary_title">सारांश</h2>
+            <p class="small muted" id="progress-label"></p>
+          </div>
+        </div>
+        <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="progress_label" aria-label="प्रगति / Progress"></div>
+        <p class="sum-need small"><span class="req-tag"><span class="i18n-hi">आय आवश्यक</span><span class="i18n-en">Income required</span></span> <span id="see-hint"></span></p>
+        <ul id="summary-list" class="summary-list"></ul>
+        <div class="sum-actions">
+          <button type="submit" form="profile-form" id="see-results" class="btn-primary" data-i18n="see_results">परिणाम देखें</button>
+          <button type="button" id="guided-start" class="btn-secondary" data-i18n="guided_btn">निर्देशित प्रश्न</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4. Guided yes/no questions (answers feed the normal search) -->
+  <section id="screen-guided" class="screen" aria-labelledby="h-guided" hidden>
+    <h2 id="h-guided" class="screen-title" tabindex="-1" data-i18n="guided_heading">निर्देशित प्रश्न</h2>
+    <p class="muted" data-i18n="guided_intro">हर प्रश्न का उत्तर चुनें। जवाब केवल इस खोज के लिए इस्तेमाल होंगे।</p>
+    <div id="yatra-out"></div>
+    <div class="hero-actions">
+      <button type="button" id="guided-back" class="btn-secondary" data-i18n="guided_back">प्रोफ़ाइल पर लौटें</button>
+    </div>
+  </section>
+
+  <!-- 5. Results dashboard -->
+  <section id="screen-results" class="screen" aria-labelledby="h-results" hidden>
+    <h2 id="h-results" class="screen-title" tabindex="-1" data-i18n="results_heading">परिणाम</h2>
+      <div id="results-error" class="card results-error" role="alert" hidden>
+        <p class="results-error-title" data-i18n="err_card_title">परिणाम अभी नहीं आए</p>
+        <p data-i18n="err_card_body">सर्वर से जवाब नहीं मिला। इंटरनेट जाँचें और फिर कोशिश करें। आपकी भरी हुई जानकारी सुरक्षित है।</p>
+        <button type="button" id="results-retry" class="btn-primary" data-i18n="retry">फिर कोशिश करें</button>
+      </div>
+    <p id="results-status" class="results-status" role="status"></p>
+
+    <div class="results-summary section-dark">
+      <ul class="count-strip" aria-label="स्थिति / Status counts" data-i18n-aria="legend_label">
+        <li class="count-tile count-likely">
+          <span class="count-label" data-i18n="tag_likely">पात्र होने की संभावना</span>
+          <span class="count-num" id="strip-likely">0</span>
+        </li>
+        <li class="count-tile count-check">
+          <span class="count-label" data-i18n="tag_check">दस्तावेज़ जाँचें</span>
+          <span class="count-num" id="strip-check">0</span>
+        </li>
+        <li class="count-tile count-no">
+          <span class="count-label" data-i18n="tag_not">पात्र नहीं</span>
+          <span class="count-num" id="strip-not">0</span>
+        </li>
+      </ul>
+      <ul class="verify-legend" data-bi-aria-hi="सत्यापन" data-bi-aria-en="Verification" aria-label="सत्यापन">
+        <li><span class="verify-badge verified" data-i18n="legend_confirmed">सत्यापित: आधिकारिक पेज से पढ़ा गया</span></li>
+        <li><span class="verify-badge to-verify" data-i18n="legend_to_verify">सत्यापन बाकी</span></li>
+      </ul>
+    </div>
+
+    <div class="chip-row" role="group" aria-label="दृश्य / View" data-i18n-aria="view_label">
+      <button type="button" id="tab-schemes" class="chip" aria-pressed="true"><span data-i18n="tab_schemes">योजनाएँ</span></button>
+      <button type="button" id="tab-cliffs" class="chip" aria-pressed="false"><span data-i18n="tab_cliffs">आय सीमा</span></button>
+      <button type="button" id="tab-compare" class="chip" aria-pressed="false"><span data-i18n="tab_compare">तुलना</span></button>
+      <button type="button" id="tab-dastavez" class="chip" aria-pressed="false"><span data-i18n="tab_dastavez">दस्तावेज़ केंद्र</span></button>
+      <button type="button" id="tab-naksha" class="chip" aria-pressed="false"><span data-i18n="tab_naksha">राज्य</span></button>
+      <button type="button" id="tab-saaf" class="chip" aria-pressed="false"><span data-i18n="tab_saaf">दृश्य सुविधा</span></button>
+    </div>
+
+    <div id="results-live" aria-live="polite">
+      <div id="panel-schemes">
+        <div class="hero-actions" role="group" aria-label="सुनें और छापें / Listen and print" data-i18n-aria="listen_label">
+          <button type="button" id="btn-sunao" class="btn-secondary" data-i18n="btn_listen_all">सुनिए</button>
+          <button type="button" id="btn-stop" class="btn-ghost" data-i18n="btn_stop">रोकें</button>
+        </div>
+        <div id="schemes-out"></div>
+      </div>
+
+      <div id="panel-cliffs" hidden>
+        <section class="income-dash" id="income-panel" aria-labelledby="h-income-dash">
+          <div class="income-hero">
+            <h3 id="h-income-dash" class="income-title" data-i18n="income_dash_title">आय का विश्लेषण</h3>
+            <p class="income-kicker" data-i18n="current_income">आपकी आय</p>
+            <p class="income-amount" id="income-now">—</p>
+            <div class="income-control">
+              <label for="income-slider" data-i18n="slider_label">आय बदल कर देखें</label>
+              <input type="range" id="income-slider" class="slider" min="0" max="100000" step="1000" value="0">
+              <div class="income-entry">
+                <label for="income-number" data-i18n="income_number_label">आय (₹)</label>
+                <input id="income-number" type="text" inputmode="numeric" autocomplete="off">
+                <button type="button" id="income-apply" class="btn-secondary" data-i18n="income_apply">यह आय मेरी प्रोफ़ाइल में लगाएँ</button>
+              </div>
+            </div>
+            <p id="income-status" role="status"></p>
+            <div class="income-stack">
+              <p class="income-stack-label" data-i18n="stacked">कुल संभावित नुकसान</p>
+              <p class="income-stack-value" id="stacked-out">—</p>
+            </div>
+            <p class="income-note small" data-i18n="cliff_note">आय सीमा जो "सत्यापन बाकी" है, उसकी पुष्टि नहीं हुई है। आधिकारिक स्रोत पर जाँचें।</p>
+          </div>
+        </section>
+        <div id="cliffs-out"></div>
+      </div>
+
+      <div id="panel-compare" hidden></div>
+      <div class="dc-lead no-print">
+        <div class="dc-samples" aria-hidden="true">
+          <img src="assets/doc-folder.svg" alt="" width="320" height="280" loading="lazy">
+          <img src="assets/doc-certificate.svg" alt="" width="320" height="280" loading="lazy">
+          <img src="assets/doc-id-card.svg" alt="" width="320" height="280" loading="lazy">
+        </div>
+        <div class="dc-lead-text">
+          <p class="dc-kicker"><span class="i18n-hi">दस्तावेज़ केंद्र</span><span class="i18n-en">Documents centre</span></p>
+          <p class="dc-lead-copy"><span class="i18n-hi">कौन से दस्तावेज़ आपके पास हैं, कौन से जुटाने हैं और कहाँ से मिलेंगे, यह यहाँ देखें।</span><span class="i18n-en">See which documents you have, which to gather, and where to get them.</span></p>
+        </div>
+        <button type="button" id="btn-print-docs" class="btn-secondary" data-i18n="btn_print_list">कागज़ सूची छापें</button>
+      </div>
+      <div id="panel-dastavez" hidden></div>
+      <div id="panel-naksha" hidden></div>
+      <div id="panel-saaf" hidden></div>
+    </div>
+
+    <section class="section-card results-actions no-print" id="files-section" aria-labelledby="h-files">
+      <h2 id="h-files" data-i18n="file_heading">नतीजे की फ़ाइल</h2>
+      <p class="small muted" data-i18n="file_note">फ़ाइल आपके फ़ोन में डाउनलोड होती है। सर्वर पर कुछ नहीं जाता।</p>
+      <div class="action-bar" role="group" aria-labelledby="h-files">
+        <button type="button" id="btn-save-file" class="btn-primary" data-i18n="file_save">फ़ाइल सेव करें</button>
+        <p id="file-status" class="small" role="status"></p>
+        <label class="btn-secondary file-picker" for="file-load">
+          <span data-i18n="file_load">पिछली फ़ाइल चुनें</span>
+        </label>
+        <input id="file-load" class="file-input" type="file" accept="application/json,.json">
+        <button type="button" id="btn-print" class="btn-secondary" data-i18n="btn_print_list">कागज़ सूची छापें</button>
+      </div>
+      <div class="field results-include">
+        <label><input type="checkbox" id="file-include-income"> <span data-i18n="file_include_income">आय भी शामिल करें</span></label>
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="btn-export" class="btn-ghost" data-i18n="btn_export">परिवार का सार छापें</button>
+      </div>
+      <div id="file-diff" aria-live="polite"></div>
+    </section>
+
+    <div class="hero-actions no-print">
+      <button type="button" id="edit-profile" class="btn-secondary" data-i18n="edit_profile">प्रोफ़ाइल बदलें</button>
+      <button type="button" id="new-search" class="btn-ghost" data-i18n="new_search">नई खोज</button>
+    </div>
+  </section>
+
+  <!-- 6. Printable household summary (export) -->
+  <section id="screen-export" class="screen" aria-labelledby="h-export" hidden>
+    <h2 id="h-export" class="screen-title" tabindex="-1" data-i18n="export_heading">परिवार का सार</h2>
+    <p class="small muted no-print" data-i18n="export_note">यह पेज छापा या PDF में सेव किया जा सकता है। सर्वर पर कुछ नहीं जाता।</p>
+    <div class="export-sheet" id="export-sheet"></div>
+    <div class="hero-actions no-print">
+      <button type="button" id="btn-export-print" class="btn-primary" data-i18n="btn_export_print">छापें</button>
+      <button type="button" id="export-back" class="btn-ghost" data-i18n="back_results">परिणाम पर लौटें</button>
+    </div>
+  </section>
+
+  <!-- Scheme message check -->
+  <section id="screen-precheck" class="screen" aria-labelledby="h-precheck" hidden>
+    <button type="button" id="precheck-back" class="btn-secondary"><span class="i18n-hi" lang="hi">वापस</span><span class="i18n-en" lang="en">Back</span></button>
+    <h2 id="h-precheck" class="screen-title" tabindex="-1"><span class="i18n-hi" lang="hi">आवेदन से पहले नाम मिलाएँ</span><span class="i18n-en" lang="en">Check names before you apply</span></h2>
+    <div id="precheck-body"></div>
+  </section>
+
+  <section id="screen-scam" class="screen" aria-labelledby="h-scam" hidden>
+    <div class="scam-wrap">
+      <div class="scam-hero">
+        <div>
+          <h2 id="h-scam" class="screen-title" tabindex="-1"><span class="i18n-hi" lang="hi">क्या यह योजना वाला संदेश असली है?</span><span class="i18n-en" lang="en">Is this scheme message real?</span></h2>
+          <p><span class="i18n-hi" lang="hi">संदेश यहाँ चिपकाएँ। हम खतरे के संकेत सरल भाषा में बताएँगे।</span><span class="i18n-en" lang="en">Paste the message. We point out warning signs in simple words.</span></p>
+        </div>
+        <img src="assets/emblem-documents.svg" alt="" width="160" height="160">
+      </div>
+      <div class="scam-panel">
+        <label for="scam-sample"><span class="i18n-hi" lang="hi">टेस्ट के लिए नमूना संदेश (असली संदेश नहीं)</span><span class="i18n-en" lang="en">Sample messages for testing (not real messages)</span></label>
+        <select id="scam-sample"></select>
+        <label for="scam-text"><span class="i18n-hi" lang="hi">संदेश</span><span class="i18n-en" lang="en">Message</span></label>
+        <textarea id="scam-text" maxlength="1000" autocomplete="off" spellcheck="false"></textarea>
+        <p class="scam-note"><span class="i18n-hi" lang="hi">संदेश सिर्फ़ जाँच के लिए भेजा जाता है, सेव नहीं होता। अपना असली OTP या PIN न लिखें।</span><span class="i18n-en" lang="en">The message is sent only to be checked and is not saved. Do not type your real OTP or PIN.</span></p>
+        <div class="scam-actions">
+          <button type="button" id="scam-check" class="btn-primary"><span class="i18n-hi" lang="hi">जाँच करें</span><span class="i18n-en" lang="en">Check</span></button>
+          <button type="button" id="scam-clear" class="btn-secondary"><span class="i18n-hi" lang="hi">साफ़ करें</span><span class="i18n-en" lang="en">Clear</span></button>
+          <button type="button" id="scam-back" class="btn-ghost"><span class="i18n-hi" lang="hi">वापस</span><span class="i18n-en" lang="en">Back</span></button>
+        </div>
+      </div>
+      <div id="scam-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-note no-print">
+  <p class="footer-proto" data-i18n="footer_proto">केवल सूचना के लिए। यह सरकारी निर्णय नहीं है। अंतिम पात्रता आधिकारिक विभाग तय करता है।</p>
+  <p class="aws-ref" data-bi-hi="AWS पर निर्मित" data-bi-en="Built on AWS">AWS पर निर्मित</p>
+</footer>
+
+</div>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="translate.js"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="qr.js"></script>
+<script src="explainer.js"></script>
+<script src="dastavez.js"></script>
+<script src="saaf.js"></script>
+<script src="compare.js"></script>
+<script src="mera.js"></script>
+<script src="yaad.js"></script>
+<script src="yatra.js"></script>
+<script src="naksha.js"></script>
+<script src="kagaz.js"></script>
+<script src="sunao.js"></script>
+<script src="namecheck.js"></script>
+<script src="precheck.js"></script>
+<script src="app.js"></script>
+<script src="scam.js"></script>
+<script src="history.js"></script>
+</body>
+</html>

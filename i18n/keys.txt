@@ -1,0 +1,659 @@
+Skip to content
+Sarkari Saathi
+Language
+Machine translation, not yet checked by a native speaker.
+For information only
+Find the government schemes your household may qualify for
+Tell us a few things about your family. We will show which schemes may apply to you and which documents to check for each.
+No Aadhaar asked
+Nothing stored on our server
+Start household profile
+How it works
+Got a message about a scheme? Check it first
+Spot warning signs such as requests for an OTP, money or an app.
+Check a message
+Rules last read from official documents: {d}
+Automatic check on {d}: official sources for {n} of {t} schemes could be checked.
+No change found in those.
+{n} changed and need re-reading.
+The rest could not be checked automatically.
+Three simple steps
+1. Household details
+Gender, age, area, land, income and documents. Every question is optional except income.
+2. Possible schemes
+Schemes are grouped in three: likely, check documents, and not eligible.
+3. Check the source
+Each scheme shows its official source and whether it is confirmed or still to verify. The official department decides final eligibility.
+Privacy
+Your information stays with you
+This app does not save your information on the server. You can download your results file to your phone if you wish.
+Do not enter Aadhaar, PAN, ration card or bank account numbers.
+Each scheme rule is shown with its official source and its status (confirmed or to verify). The result is information only, not an official decision.
+Notice
+About this website
+The problem: eligible people often do not get government schemes they qualify for, because they do not know a scheme applies to them or lack the means to apply.
+Expected impact: people who may qualify can see which schemes might apply to them and which documents to check, so fewer eligible people are left out. CAG Report No. 10 of 2023 found that 92,602 eligible beneficiaries in 11 States and UTs were short-paid a total of Rs 61.71 crore because pension was sanctioned and paid late. The number of people excluded is not known.
+Your information is not saved on the server. Nothing goes into an account or database. Do not enter Aadhaar or bank account numbers.
+Back
+Continue
+Household profile
+Everything except income is optional. You can change any answer at any time. Nothing is saved.
+About
+Family and education
+Residence
+Land and agriculture
+Documents
+Income
+Scheme-specific
+Age and category decide eligibility and priority for some schemes.
+Gender
+Some schemes give priority by gender.
+Male
+Female
+Other
+Category
+Optional, self-declared. Some scholarships and schemes depend on it.
+Optional, self-declared
+General
+SC
+ST
+OBC
+EWS
+Age (years)
+Schemes with an age limit are checked against this.
+Whole number, 0 to 120
+Education details are not sent in this version. Only family questions are asked here.
+Women-headed household?
+Women-headed households get priority in some schemes.
+Yes
+No
+Rural and urban schemes differ, so we ask where you live.
+Area
+Rural and urban rules are different.
+Rural
+Urban
+Ration card?
+A ration card is the base for many welfare schemes.
+Do you have a BPL or ration card copy?
+Yes, I have it
+Land ownership is the main condition for farm schemes.
+Own land?
+Farmland in the family name changes eligibility.
+Do you have a land record (khatauni)?
+Documents show what to gather before you apply.
+Documents you hold
+Schemes needing a document you lack will list it as missing.
+Land ownership record
+Bank account linked to Aadhaar
+Street vendor certificate
+Bank passbook
+BPL or ration card
+Artisan trade proof
+Income certificate
+Caste certificate
+Previous-year marksheet
+Bank account?
+Direct benefits are paid into a bank account.
+Do you have a bank passbook?
+Required
+Income is required. Income-limit schemes are checked against it.
+Annual income (₹)
+Whole number, 0 to 100000000
+Choose your state under Residence to also check its state schemes. State schemes are added for only some states so far.
+For SC or ST scholarships: do you have a caste certificate?
+Guided questions
+Summary
+Progress
+{done} of {total} answered
+Income required
+Enter your income to see results.
+You can see results even if some answers are blank.
+The form has an error. Results will update automatically once it is fixed.
+Nothing filled in yet.
+See results
+Women-headed
+Ration card
+Land
+Bank account
+Age
+ticked
+Profile sections
+Pick one answer for each question. The answers are used only for this search.
+Back to profile
+Results
+Result counts
+Verification
+Likely eligible
+Check documents
+Not eligible
+Likely
+Confirmed: read from the official page
+To verify
+Confirmed
+Verified
+To be verified
+Schemes
+Income limits
+Compare
+Document centre
+State
+Display
+View
+Listen and print
+Listen
+Stop
+Print document checklist
+Nothing in this group.
+No schemes found.
+Amount to be verified
+{amt} per year
+Benefit
+Conditions
+All known conditions are met and no documents are missing.
+Known conditions appear to be met, but some documents or details need checking.
+Does not meet these conditions
+Source
+Show source
+Original document
+Open
+Goa government copy
+Quote from source
+No source link available
+Clause
+Last checked
+Missing documents
+Where to get
+What this means
+No rules are available for this scheme.
+Reminder
+Unknown
+Date not yet confirmed
+Remind me when applications open
+Remind me before applications close
+applications open
+last date to apply
+Source of the date
+Status
+met
+not met
+still to check
+This scheme requires the area of residence to be {v}.
+This scheme requires the category to be {v}.
+This scheme requires the category to be one of: {v}.
+This scheme requires the gender to be {v}.
+This scheme requires the occupation to be {v}.
+This scheme requires an age of {v} years or more.
+This scheme requires an age of {v} years or less.
+This scheme requires a yearly income of Rs {v} or less.
+This scheme requires a yearly income of Rs {v} or more.
+This scheme requires land in the family's name.
+This scheme requires that the family owns no land.
+This scheme requires a ration card.
+This scheme requires a bank account.
+This scheme requires a woman to be the head of the family.
+One condition of this scheme matches your details.
+One condition of this scheme does not match your details.
+Details for one condition of this scheme have not been given yet.
+The other conditions of this scheme are still to be checked.
+This scheme's information is still to be verified. Confirm it with the official source.
+male
+female
+other
+rural
+urban
+Scheduled Caste
+Scheduled Tribe
+Other Backward Class
+Economically weaker section
+Thresholds marked "to verify" are not confirmed. Check the official source.
+Income analysis
+Try a different income
+Income (₹)
+Use this income in my profile
+This is for viewing only. Press the button to change your profile.
+See results first, then try a different income.
+Income changed in your profile.
+Your income
+Income threshold
+Remaining allowance
+Amount over the limit
+Income limit met
+Above the income limit
+Annual benefit
+Potential combined loss
+No scheme has a confirmed income limit.
+Income and limit gauge
+Results file
+The file downloads to your phone. Nothing is sent to the server.
+Include income
+Save results file
+Print household summary
+Load results file
+Newly listed
+Newly listed ({n})
+No longer listed
+No longer listed ({n})
+Category changed
+Category changed ({n})
+from {a} to {b}
+No changes.
+Change profile
+New search
+Household summary
+This page can be printed or saved as PDF. Nothing is sent to the server.
+Date
+Household details (as filled in)
+Documents to check
+None.
+None
+QR code for this app
+Print
+Back to results
+Information only, not an official decision. The official department decides final eligibility.
+This is information only. The official department decides final eligibility.
+Built on AWS
+Trust
+Age must be a whole number from 0 to 120.
+Enter your annual income.
+Income must be a whole number from 0 to 100000000.
+Something went wrong. Please try again later.
+Could not connect. Check your internet and try again.
+The server did not answer properly. Please try again shortly.
+The results below may be out of date.
+Your answers are kept.
+Please fix this
+Try again
+rules to verify
+Searching…
+Results are ready.
+Question {n}
+Question {n} / {t}
+Which state or union territory do you live in?
+Age and income groups are approximate. Check the official source for exact details.
+Which age group are you in?
+Are you male, female or other?
+What is your social category? (as you declare it)
+What is the family's total yearly income?
+Do you own land?
+Do you have a ration card?
+Do you have a bank account?
+Under 18
+18 to 39
+40 to 59
+60 or older
+Scheduled Caste (SC)
+Scheduled Tribe (ST)
+Other Backward Class (OBC)
+Economically weaker section (EWS)
+Up to Rs 1 lakh
+Rs 1 lakh to 2.5 lakh
+Rs 2.5 lakh to 5 lakh
+More than Rs 5 lakh
+Yes, land
+No land
+Yes, ration card
+No ration card
+Yes, bank account
+No bank account
+Skip
+Skip state
+Previous question
+All questions answered. Looking up results.
+Age {v}
+Gender {v}
+Category {v}
+Income {v}
+Choose {v}
+Choose
+Compare two schemes
+First scheme
+Second scheme
+Choose two different schemes.
+Fill in your profile first to compare.
+Could not compare just now. Try again in a while.
+Comparing...
+At least two schemes are needed to compare.
+Comparison table
+Point
+Result
+Documents still needed
+Both schemes apply.
+Both schemes give the same result.
+{no} does not appear to apply to you based on the information given; {yes} may apply.
+{ready}: all known conditions are met; {pending}: documents or information still need to be checked.
+Document pictures
+Documents centre
+See which documents you have, which to gather, and where to get them.
+{n} of {t} collected
+This tick is only for your own memory. Only the issuing office can verify a document.
+Sample, not a real document
+Where to get it
+Where to get it is still to be verified
+Needed for
+I have it
+No document list is available for this search.
+Document checklist
+No likely scheme was found.
+Schemes by state
+Choose your state or union territory
+Choose a state
+Looking up...
+Results for {v}
+State schemes
+Central government schemes
+No separate schemes for this state have been added yet
+No central scheme is available.
+No scheme is available.
+Could not get the information just now. Try again in a while.
+Official source
+Display settings
+Nothing is saved. These choices last only while this page is open.
+Large text
+High contrast
+Calm motion
+On
+Off
+{v} on
+{v} off
+Check colour contrast
+Checking contrast
+Contrast check finished
+Body text
+Text elements checked
+Lowest ratio
+Elements below 4.5:1
+Elements over background images
+{n} (check by eye)
+No text could be checked
+Fail
+Pass (some elements need a manual check)
+Pass
+Low-contrast elements are outlined with a dashed border.
+This is an automated check, not a certification.
+The file structure is not valid.
+The file has unknown information
+This file is not from this app, or is from an older version.
+The date in the file is not valid.
+The income option in the file is not valid.
+The income in the file is not valid.
+The document list in the file is not valid.
+The scheme list in the file is not valid.
+No file was chosen.
+The file is too large (it must be under 200 KB).
+The file could not be read.
+The file is not JSON.
+{n} schemes you may qualify for were found.
+You may be eligible for {name}.
+{name} may need some checks.
+This information is still being verified.
+The first document needed is: {doc}.
+PM-KISAN
+PM SVANidhi
+PM Ujjwala Yojana
+PM Vishwakarma
+PM Awas Yojana - Gramin
+PM Awas Yojana - Urban
+Post-Matric Scholarship for SC students
+Post-Matric Scholarship for ST students
+Income support payment to eligible farmer families
+Collateral-free working capital loan for street vendors in three tranches (Rs 15,000, Rs 25,000 and Rs 50,000)
+LPG connection for adult women of poor households
+Support for artisans and craftspeople: skill training, toolkit incentive and loans
+Financial assistance to build a pucca house for eligible rural households
+Housing support for eligible urban families
+Scholarship for SC students in post-matriculation education
+Scholarship for ST students in post-matriculation education
+Revenue / land records office
+Bank branch
+Letter of Recommendation, Certificate of Vending or ID card from urban local body
+Urban local body (ULB) or Town Vending Committee (TVC) office; for census towns and peri-urban areas, the Block Development Office
+BPL or ration card (family composition)
+Food and civil supplies department
+Proof of traditional trade (self-declaration)
+Self-declaration on the portal; local panchayat or ULB may verify
+Proof of house site land
+Gram panchayat / revenue office
+Annual income certificate
+Tehsil / ULB office
+SC caste certificate
+Tehsil / SDM office
+Parental income certificate
+Tehsil / revenue office
+Previous year marksheet
+Issuing school or college
+ST caste certificate
+({v})
+Andhra Pradesh
+Arunachal Pradesh
+Assam
+Bihar
+Chhattisgarh
+Goa
+Gujarat
+Haryana
+Himachal Pradesh
+Jharkhand
+Karnataka
+Kerala
+Madhya Pradesh
+Maharashtra
+Manipur
+Meghalaya
+Mizoram
+Nagaland
+Odisha
+Punjab
+Rajasthan
+Sikkim
+Tamil Nadu
+Telangana
+Tripura
+Uttar Pradesh
+Uttarakhand
+West Bengal
+Andaman and Nicobar Islands
+Chandigarh
+Dadra and Nagar Haveli and Daman and Diu
+Delhi
+Jammu and Kashmir
+Ladakh
+Lakshadweep
+Puducherry
+Is this scheme message real?
+Paste the message. We point out warning signs in simple words.
+Sample messages for testing (not real messages)
+Choose a sample
+Message
+The message is sent only to be checked and is not saved. Do not type your real OTP or PIN.
+Check
+Clear
+Checking…
+Paste a message first.
+The check did not work. Try again. Until then, do not trust the message.
+Scam-style samples
+Ordinary samples
+OTP asked to release instalment
+OTP asked in Hindi
+OTP asked in Hinglish
+Fake PM-Kisan app file
+Free laptop with a fee
+Processing fee for a house
+Loan approved, send fee
+Look-alike government link
+Link that hides its address
+Enter PIN to receive money
+Screen-share app and personal number
+Account block threat
+Wrong PM-Kisan amount
+Fake grant forward
+Shortened link
+Bank OTP with warning
+Safety warning in Hindi
+Safety warning in Hinglish
+Instalment credited
+Instalment credited in Hindi
+Free registration notice
+Scholarship notice
+We never ask for OTP
+Village meeting notice
+Do not pay anyone
+Danger: do not act on this message
+Caution: check before you do anything
+No common warning sign found. Do not assume it is safe.
+Why
+Links in the message
+The real government website
+What to do now
+Call 1930
+Government address (gov.in / nic.in)
+Looks official, but is not
+Hides its real address
+Bare number address
+Not a government address
+Asks for your OTP, PIN or password
+No government scheme or bank needs these from you in a message or call.
+Asks you to pay money
+Be very careful when a benefit asks you to pay first.
+Mentions an app file (APK) or a screen-sharing app
+Such apps can let someone read your messages or control your phone.
+Says to enter a PIN or scan a code to receive money
+You never need a UPI PIN to receive money. A PIN sends money out.
+The link hides where it really goes
+The text before @ is not the website you will open.
+The link looks official but is not
+Government websites end in gov.in or nic.in. This one does not.
+The link is a bare number address
+Government services do not send links like this.
+The link is not a government website
+Government websites end in gov.in or nic.in.
+The link is shortened, so you cannot see where it goes
+Do not open it. Type the official address yourself.
+Asks for Aadhaar, bank or card details
+Share these only at an official office or website you opened yourself.
+Asks you to install or download something
+Install apps only from your phone's app store, after checking the publisher.
+Rushes you to act now
+Scammers rush people so they do not stop and ask.
+Threatens that something will be stopped or blocked
+Confirm at the official office or website before doing anything.
+Promises a prize or a free item
+Check on the official website that this offer really exists.
+Asks you to call or message a personal number
+Use only the helpline listed on the official website.
+The amount does not match the official PM-KISAN guideline
+The guideline says Rs 6,000 a year, paid as three instalments of Rs 2,000.
+Do not share OTP, PIN or password. Do not pay. Do not install anything.
+Ask a trusted person or visit the government office before acting.
+If money has already gone, call 1930 now and report at cybercrime.gov.in.
+Report a suspicious call or message on Chakshu: sancharsaathi.gov.in
+This check looks for common warning signs. It can miss scams. It never confirms that a message is safe.
+Kalaignar Magalir Urimai Thogai (Tamil Nadu)
+Pudhumai Penn higher education assistance (Tamil Nadu)
+Kalaignarin Kanavu Illam rural housing (Tamil Nadu)
+Rs 1,000 a month to the woman head of an eligible family
+Rs 1,000 a month for girl students while in higher education
+A concrete house for rural families living in huts
+Land under 5 acres wetland or 10 acres dry land, and under 3600 units of home electricity a year. Not eligible if anyone in the family is a government, public sector, bank, board, local body or cooperative employee or pensioner, files income tax with income over Rs 2.5 lakh, pays professional tax with income of Rs 2.5 lakh or more, is an elected representative other than a village panchayat ward member, has a four-wheeler for own use, or runs a business with turnover over Rs 50 lakh paying GST.
+Only for students who studied Classes VI to XII in Tamil medium in Government or Government-aided schools and are in higher education. There is no family income limit.
+Only for households listed in the Housing for All survey that have a patta or ownership document for the house site. Those without a house site are to be given one.
+Proof of Tamil-medium study in Classes VI to XII
+Patta or ownership document for the house site
+Your school
+Revenue office
+State or union territory (optional)
+Not chosen
+Also check
+Family
+Results could not be loaded
+The server did not answer. Check your internet and try again. Your answers are kept.
+Some documents you have not listed are needed.
+Some conditions could not be checked from what you entered.
+Trial income (preview)
+Results file saved.
+Income estimate: {band}. Type the exact amount above.
+Check names before you apply
+Money can get stuck even when you are eligible. Check before you apply.
+Names are compared on this phone. They are not sent or saved anywhere.
+For which scheme?
+Another scheme (names only)
+Type the name exactly as written on each
+Name on Aadhaar card
+Name in bank passbook
+Name on land record or other document
+Is your e-KYC done?
+Is your bank account linked to Aadhaar?
+Is your land record seeded on the PM-KISAN portal?
+Not sure
+Type at least two names and answer every question.
+No difference found in what you typed
+Some questions are still unanswered.
+This does not guarantee payment or approval. To correct a name, ask the office that issued the document.
+PIB, 12 August 2026
+Payments stopped if incomplete (PIB, 2025)
+Check your own status
+e-KYC is not done.
+The bank account is not linked to Aadhaar.
+The land record is not seeded on the portal.
+Complete e-KYC: on the PM-KISAN portal or app (OTP or face), or at a Common Service Centre (fingerprint).
+Ask your bank branch to link the account with your Aadhaar.
+Ask at your village or block agriculture or revenue office.
+Fix this first
+Check this
+No difference
+The names you typed are identical.
+Only capital letters, dots or spaces differ.
+One has a title such as Shri or Smt.
+Parts of the name are joined in one and separate in the other.
+The words are in a different order.
+One has a full word where the other has only an initial.
+Part of the name is missing on one document.
+The spelling differs.
+These names look different.
+The Hindi and English names seem to sound alike. This is approximate, so check by eye.
+The Hindi and English names seem different. This is approximate, so check by eye.
+These scripts cannot be compared here. Please compare them yourself.
+Source check history
+The check history could not be loaded just now.
+No checks have been recorded yet.
+Failed checks are shown too. A source that could not be checked may have changed. Only facts about official sources are recorded, nothing about you.
+Checked: first copy saved, nothing to compare yet
+Checked: no change found
+Checked: change found, rules need re-reading
+Check failed: the official source could not be fetched
+Check failed: the expected text was not found on the page
+Not checked: no automatic check is set up for this scheme
+Namo Lakshmi Yojana
+Gruha Lakshmi
+Rythu Bharosa
+Annapurna Yojana
+Indira Gandhi National Disability Pension (Kerala)
+Rs 2,000 a month by direct transfer to women who head a household on an Antyodaya, BPL or APL ration card.
+Rs 12,000 per acre a year of cultivable land recorded in Bhu Bharati (Dharani), so the amount depends on the acres.
+Rs 3,000 a month, credited directly to the Aadhaar-linked bank account of women aged 25 to 60 living in West Bengal.
+Rs 2,000 a month for destitute persons with a disability above 40%, whose family income is up to Rs 1 lakh a year. No upper age limit.
+The ₹6 lakh income limit applies only to girls who did not come through a government or RTE admission route
+Aid stops if attendance falls below 80%
+You and your husband do not pay income tax or file GST returns
+Only one woman per family receives the benefit
+Disability above 40%, with a medical certificate
+Destitute, land under 2 acres, and no government or public-sector pension
+Land is recorded in your or your family's name and linked on the PM-KISAN portal
+e-KYC is complete and your bank account is linked to Aadhaar
+You are not in an excluded higher-income group, such as income-tax payers; check the official list
+The household is poor, as shown by the deprivation declaration
+No other LPG connection exists in the household
+You work by hand in one of the 18 traditional trades
+Only one member of a family can register
+Your household is in the SECC 2011 or Awaas+ (2018) survey list and verified by the Gram Sabha
+Houseless, or living in a kuccha house, under the priority criteria
+You do not own a pucca house anywhere in India
+The land is cultivable and recorded in Bhu Bharati (Dharani); non-cultivable land is excluded
+You are a patta holder or a ROFR patta holder
+Rural, living in a hut, and listed in the Housing for All survey
+You have a patta or ownership document for the house site
+Less than 5 acres wet or 10 acres dry land; electricity use under 3,600 units a year
+No government or public-sector employee or pensioner in the family, no income-tax filer, and no four-wheeler for own use
+Studied in a government or aided Tamil-medium school, classes 6 to 12
+Only during the first higher education course; not for a second degree
+You are not in permanent government employment, not an income-tax payer and not an illegal immigrant
+Up to Rs 50,000 over Standards 9 to 12: Rs 500 a month for 10 months a year in Std 9-10, plus Rs 10,000 after the Std 10 board exam; Rs 750 a month in Std 11-12, plus Rs 15,000 after the Std 12 board exam.

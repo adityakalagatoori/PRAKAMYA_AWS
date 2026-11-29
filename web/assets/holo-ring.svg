@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="t d">
+<title id="t">Holographic ring</title>
+<desc id="d">Decorative iridescent ring with a fine tick scale and three small nodes, for use behind hero objects.</desc>
+<defs>
+<linearGradient id="ri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22B8CF"/><stop offset="0.35" stop-color="#7C5CFF"/><stop offset="0.65" stop-color="#E8A8FF"/><stop offset="1" stop-color="#F2A93B"/></linearGradient>
+<linearGradient id="ri2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE7F2"/><stop offset="0.5" stop-color="#A690FF"/><stop offset="1" stop-color="#F6C57A"/></linearGradient>
+<radialGradient id="core" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#7C5CFF" stop-opacity="0"/><stop offset="0.78" stop-color="#7C5CFF" stop-opacity="0.10"/><stop offset="0.9" stop-color="#22B8CF" stop-opacity="0.06"/><stop offset="1" stop-color="#22B8CF" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<circle cx="200" cy="200" r="198" fill="url(#core)"/>
+<g id="float" fill="none" stroke-linecap="round">
+<circle cx="200" cy="200" r="168" stroke="url(#ri)" stroke-width="10" stroke-opacity="0.35" filter="url(#blur)"/>
+<circle cx="200" cy="200" r="168" stroke="url(#ri)" stroke-width="2.2"/>
+<circle cx="200" cy="200" r="176" stroke="url(#ri2)" stroke-width="0.8" stroke-opacity="0.7"/>
+<path d="M350 200L362 200M353.4 213.4L359.4 213.9M351.7 226.7L357.6 227.8M348.8 239.9L354.5 241.4M344.7 252.7L350.4 254.7M339.6 265.1L345 267.6M329.9 275L340.3 281M326.1 288.3L331.1 291.8M318 299L322.6 302.8M308.9 308.9L313.1 313.1M299 318L302.8 322.6M288.3 326.1L291.8 331.1M275 329.9L281 340.3M265.1 339.6L267.6 345M252.7 344.7L254.7 350.4M239.9 348.8L241.4 354.5M226.7 351.7L227.8 357.6M213.4 353.4L213.9 359.4M200 350L200 362M186.6 353.4L186.1 359.4M173.3 351.7L172.2 357.6M160.1 348.8L158.6 354.5M147.3 344.7L145.3 350.4M134.9 339.6L132.4 345M125 329.9L119 340.3M111.7 326.1L108.2 331.1M101 318L97.2 322.6M91.1 308.9L86.9 313.1M82 299L77.4 302.8M73.9 288.3L68.9 291.8M70.1 275L59.7 281M60.4 265.1L55 267.6M55.3 252.7L49.6 254.7M51.2 239.9L45.5 241.4M48.3 226.7L42.4 227.8M46.6 213.4L40.6 213.9M50 200L38 200M46.6 186.6L40.6 186.1M48.3 173.3L42.4 172.2M51.2 160.1L45.5 158.6M55.3 147.3L49.6 145.3M60.4 134.9L55 132.4M70.1 125L59.7 119M73.9 111.7L68.9 108.2M82 101L77.4 97.2M91.1 91.1L86.9 86.9M101 82L97.2 77.4M111.7 73.9L108.2 68.9M125 70.1L119 59.7M134.9 60.4L132.4 55M147.3 55.3L145.3 49.6M160.1 51.2L158.6 45.5M173.3 48.3L172.2 42.4M186.6 46.6L186.1 40.6M200 50L200 38M213.4 46.6L213.9 40.6M226.7 48.3L227.8 42.4M239.9 51.2L241.4 45.5M252.7 55.3L254.7 49.6M265.1 60.4L267.6 55M275 70.1L281 59.7M288.3 73.9L291.8 68.9M299 82L302.8 77.4M308.9 91.1L313.1 86.9M318 101L322.6 97.2M326.1 111.7L331.1 108.2M329.9 125L340.3 119M339.6 134.9L345 132.4M344.7 147.3L350.4 145.3M348.8 160.1L354.5 158.6M351.7 173.3L357.6 172.2M353.4 186.6L359.4 186.1" stroke="url(#ri2)" stroke-width="1" stroke-opacity="0.75"/>
+<circle cx="200" cy="200" r="132" stroke="url(#ri2)" stroke-width="1.2" stroke-opacity="0.55"/>
+<path d="M 200 68 A 132 132 0 0 1 332 200" stroke="url(#ri)" stroke-width="3" stroke-opacity="0.8"/>
+<path d="M 200 332 A 132 132 0 0 1 68 200" stroke="url(#ri)" stroke-width="3" stroke-opacity="0.5"/>
+<circle cx="200" cy="200" r="104" stroke="url(#ri)" stroke-width="0.8" stroke-opacity="0.35"/>
+</g>
+<g id="nodes"><circle cx="313.1" cy="65.2" r="6" fill="#22B8CF" fill-opacity="0.25"/><circle cx="313.1" cy="65.2" r="2.6" fill="#22B8CF"/><circle cx="260.2" cy="365.4" r="6" fill="#7C5CFF" fill-opacity="0.25"/><circle cx="260.2" cy="365.4" r="2.6" fill="#7C5CFF"/><circle cx="26.7" cy="169.4" r="6" fill="#F2A93B" fill-opacity="0.25"/><circle cx="26.7" cy="169.4" r="2.6" fill="#F2A93B"/></g>
+</svg>

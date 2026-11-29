@@ -1,0 +1,569 @@
+/* Sarkari Saathi: holographic, glass and clay effects layer (holo.css).
+   Opt-in utilities layered on top of styles.css; load after it. Reuses the
+   styles.css palette tokens (with fallbacks) and adds only --holo-* / --clay-*.
+   Rules:
+   - Text always sits on a 0.85+ alpha backing (WCAG AA without relying on blur).
+   - Blur only under @supports + (prefers-reduced-transparency: no-preference).
+   - Motion is transform/opacity only, and only under
+     (prefers-reduced-motion: no-preference). Interactions <= 220ms; ambient
+     loops are slow (6s to 8s) and low amplitude.
+   - Decorative layers are pseudo-elements with pointer-events: none.
+   Pseudo-element map (avoid combining classes that share one):
+     ::before  .holo-surface, .holo-edge, .holo-glow
+     ::after   .holo-sheen, .iso-stage, .depth-tilt
+   Safe combos: .holo-surface + .holo-sheen, .holo-surface + .depth-tilt,
+   .holo-edge + .depth-tilt, .iso-stage + .holo-glow. */
+
+/* ---------- 0. Tokens ---------- */
+:root {
+  --holo-cyan: var(--cyan-300, #7fd8e6);
+  --holo-violet: var(--violet-500, #7c5cff);
+  --holo-saffron: var(--saffron-300, #ffc466);
+  --holo-blue: var(--blue-600, #1f5bff);
+  /* Iridescent ring: cyan, violet, saffron, blue */
+  --holo-ring: conic-gradient(from 210deg at 50% 50%,
+      var(--holo-cyan), var(--holo-violet) 25%, var(--holo-saffron) 50%,
+      var(--holo-blue) 75%, var(--holo-cyan));
+  /* Hairline uses the deeper palette stops so it reads on ivory */
+  --holo-line: linear-gradient(90deg, transparent, var(--cyan-600, #13707f) 15%,
+      var(--holo-violet) 40%, var(--saffron-500, #e8891d) 62%, var(--holo-blue) 85%, transparent);
+  /* Prismatic sheen tint laid over the backing (very low alpha) */
+  --holo-tint: linear-gradient(135deg, rgba(124, 92, 255, 0.07) 0%,
+      rgba(127, 216, 230, 0.06) 40%, rgba(255, 196, 102, 0.06) 75%, rgba(31, 91, 255, 0.05) 100%);
+  --holo-backing: rgba(255, 255, 255, 0.92);
+  --holo-ease: var(--ease-out, cubic-bezier(0.2, 0.7, 0.2, 1));
+
+  /* Clay: soft outset (dark low-right, light high-left) and inner rims */
+  --clay-bg: var(--ivory-50, #fffdf8);
+  --clay-dark: rgba(30, 27, 92, 0.14);
+  --clay-light: rgba(255, 255, 255, 0.95);
+  --clay-rim-light: rgba(255, 255, 255, 0.9);
+  --clay-rim-dark: rgba(46, 42, 140, 0.1);
+  --clay-ring: var(--color-accent, #2e2a8c);
+}
+
+/* Dark contexts retune the same tokens */
+.section-dark,
+.glass-panel-dark {
+  --holo-backing: rgba(22, 19, 64, 0.9);
+  --holo-tint: linear-gradient(135deg, rgba(124, 92, 255, 0.12) 0%,
+      rgba(127, 216, 230, 0.07) 45%, rgba(255, 196, 102, 0.06) 80%, rgba(31, 91, 255, 0.08) 100%);
+  --clay-bg: #1b1850;
+  --clay-dark: rgba(5, 4, 20, 0.55);
+  --clay-light: rgba(143, 180, 255, 0.1);
+  --clay-rim-light: rgba(217, 204, 255, 0.14);
+  --clay-rim-dark: rgba(5, 4, 20, 0.45);
+  --clay-ring: var(--cyan-300, #7fd8e6);
+  --holo-line: linear-gradient(90deg, transparent, var(--holo-cyan) 15%,
+      var(--violet-200, #d9ccff) 40%, var(--holo-saffron) 62%, var(--blue-300, #8fb4ff) 85%, transparent);
+}
+
+/* ---------- 1. .holo-surface ----------
+   Glass panel for key cards: 0.92 alpha backing (0.9 on dark) with a faint
+   prismatic tint, and a 1.5px iridescent conic border drawn by ::before
+   through a content-box mask. Text contrast is set by the backing alone. */
+.holo-surface {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: var(--radius-lg, 24px);
+  background: var(--holo-tint), var(--holo-backing);
+  color: var(--color-text, #17152e);
+  box-shadow: var(--shadow-glass, 0 12px 32px rgba(30, 27, 92, 0.14));
+}
+
+.holo-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--holo-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- 2. .holo-sheen ----------
+   A slow diagonal band of prismatic light. Static soft highlight in the top
+   corner by default; sweeps across every 8s (transform only) when motion is
+   allowed. Clips its own overflow, so keep focus rings of children inset. */
+.holo-sheen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.holo-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  z-index: -1;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%,
+      rgba(127, 216, 230, 0.16) 35%, rgba(217, 204, 255, 0.2) 50%,
+      rgba(255, 196, 102, 0.14) 65%, transparent 100%);
+  transform: translateX(-30%) skewX(-18deg);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holo-sheen::after {
+    opacity: 1;
+    transform: translateX(-160%) skewX(-18deg);
+    animation: holo-sweep 8s var(--holo-ease) infinite;
+  }
+}
+
+@keyframes holo-sweep {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  45%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* ---------- 3. .holo-edge ----------
+   Thin 1px iridescent outline only (no backing change). Use on key cards that
+   already have an opaque background, such as .card or .scheme-card. */
+.holo-edge {
+  position: relative;
+  isolation: isolate;
+}
+
+.holo-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--holo-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- 4. .holo-glow ----------
+   Soft ambient glow behind hero art (violet, cyan, blue, a touch of saffron).
+   Gradient only, no blur filter. Breathes via opacity when motion is allowed. */
+.holo-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.holo-glow::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 45% at 35% 40%, rgba(124, 92, 255, 0.24), transparent 70%),
+    radial-gradient(40% 40% at 68% 55%, rgba(127, 216, 230, 0.26), transparent 70%),
+    radial-gradient(30% 30% at 55% 80%, rgba(255, 196, 102, 0.18), transparent 70%),
+    radial-gradient(35% 35% at 75% 25%, rgba(31, 91, 255, 0.14), transparent 70%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holo-glow::before {
+    animation: holo-breathe 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes holo-breathe {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+/* ---------- 5. Clay ----------
+   .clay-surface: soft tile or chip (radius 24px).
+   .clay-raised: more pronounced button or tile (radius 28px) with press feedback.
+   .clay-pressed (or aria-pressed="true" / aria-checked="true" on a clay
+   element): sunken inset look plus a 2px accent ring so the state never relies
+   on shadow alone. State swaps are instant; only transform animates. */
+.clay-surface,
+.clay-raised,
+.clay-pressed {
+  border: 0;
+  border-radius: var(--radius-lg, 24px);
+  background: var(--clay-bg);
+  color: var(--color-text, #17152e);
+  box-shadow:
+    6px 8px 18px var(--clay-dark),
+    -5px -5px 14px var(--clay-light),
+    inset 2px 2px 3px var(--clay-rim-light),
+    inset -3px -3px 6px var(--clay-rim-dark);
+}
+
+.clay-raised {
+  border-radius: 28px;
+  box-shadow:
+    10px 14px 28px var(--clay-dark),
+    -8px -8px 20px var(--clay-light),
+    inset 3px 3px 5px var(--clay-rim-light),
+    inset -4px -5px 10px var(--clay-rim-dark);
+}
+
+.clay-pressed,
+.clay-surface[aria-pressed="true"],
+.clay-surface[aria-checked="true"],
+.clay-raised[aria-pressed="true"],
+.clay-raised[aria-checked="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--clay-ring),
+    inset 5px 6px 12px var(--clay-dark),
+    inset -4px -4px 10px var(--clay-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clay-surface,
+  .clay-raised {
+    transition: transform 160ms var(--holo-ease);
+  }
+
+  .clay-raised:active,
+  .clay-surface:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .clay-raised:hover:not([aria-pressed="true"]):not([aria-checked="true"]):not(:active) {
+    transform: translateY(-2px);
+  }
+}
+
+/* ---------- 6. Glass panels ----------
+   .glass-panel: light frosted panel. .glass-panel-dark: midnight frosted panel
+   that also retunes text tokens for its contents. Solid backing by default;
+   0.86/0.88 alpha + blur only when supported and transparency is welcome. */
+.glass-panel,
+.glass-panel-dark {
+  border: 1px solid var(--glass-edge, rgba(46, 42, 140, 0.14));
+  border-radius: var(--radius-lg, 24px);
+  box-shadow: var(--shadow-glass, 0 12px 32px rgba(30, 27, 92, 0.14));
+}
+
+.glass-panel {
+  background: var(--ivory-50, #fffdf8);
+  color: var(--ink-900, #17152e);
+}
+
+.glass-panel-dark {
+  --color-text: #f4f1ff;
+  --color-muted: #d6d2ee;
+  --color-link: var(--cyan-300, #7fd8e6);
+  --color-accent: var(--cyan-300, #7fd8e6);
+  --color-line: rgba(143, 180, 255, 0.22);
+  --color-focus: var(--blue-300, #8fb4ff);
+  --glass-edge: rgba(143, 180, 255, 0.24);
+  border-color: var(--glass-edge);
+  background: var(--midnight-900, #0e0c2b);
+  color: var(--color-text);
+  box-shadow: inset 0 1px 0 rgba(217, 204, 255, 0.12), 0 16px 40px rgba(10, 9, 32, 0.35);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) {
+    .glass-panel {
+      background: rgba(255, 253, 248, 0.86);
+      -webkit-backdrop-filter: blur(var(--blur-md, 16px)) saturate(140%);
+      backdrop-filter: blur(var(--blur-md, 16px)) saturate(140%);
+    }
+
+    .glass-panel-dark {
+      background: rgba(14, 12, 43, 0.88);
+      -webkit-backdrop-filter: blur(var(--blur-md, 16px)) saturate(130%);
+      backdrop-filter: blur(var(--blur-md, 16px)) saturate(130%);
+    }
+  }
+}
+
+/* ---------- 7. .iso-stage ----------
+   Stage for an isometric illustration: perspective, centred art and a soft
+   elliptical floor shadow (::after). A child with class or id "float" bobs
+   6px over 6s (transform only) while the shadow tightens in sync. */
+.iso-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  padding: var(--space-5, 24px) var(--space-4, 16px) var(--space-6, 32px);
+  perspective: 1000px;
+}
+
+.iso-stage > img,
+.iso-stage > svg,
+.iso-stage .float,
+.iso-stage #float {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.iso-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4, 16px);
+  z-index: -1;
+  width: 62%;
+  height: 18px;
+  margin-left: -31%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 27, 92, 0.22), rgba(30, 27, 92, 0.08) 60%, transparent);
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.section-dark .iso-stage::after,
+.glass-panel-dark .iso-stage::after {
+  background: radial-gradient(closest-side, rgba(5, 4, 20, 0.6), rgba(5, 4, 20, 0.2) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iso-stage .float,
+  .iso-stage #float {
+    animation: iso-float 6s ease-in-out infinite alternate;
+  }
+
+  .iso-stage:has(.float, #float)::after {
+    animation: iso-shadow 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes iso-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+@keyframes iso-shadow {
+  from { transform: scaleX(1); opacity: 1; }
+  to { transform: scaleX(0.92); opacity: 0.75; }
+}
+
+/* ---------- 8. .depth-tilt ----------
+   Hover depth for interactive cards on pointer-fine devices: lifts 4px with a
+   3deg tilt (max 4deg) and fades in a deeper shadow layer (::after, opacity).
+   Keyboard focus gets the lift without the tilt. No JS. */
+.depth-tilt {
+  position: relative;
+  isolation: isolate;
+}
+
+.depth-tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 18px 40px rgba(30, 27, 92, 0.16), 0 4px 10px rgba(30, 27, 92, 0.08);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.depth-tilt:focus-within::after {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .depth-tilt:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .depth-tilt {
+    transform: perspective(900px) translateY(0) rotateX(0) rotateY(0);
+    transition: transform 220ms var(--holo-ease);
+  }
+
+  .depth-tilt::after {
+    transition: opacity 220ms var(--holo-ease);
+  }
+
+  .depth-tilt:hover {
+    transform: perspective(900px) translateY(-4px) rotateX(2deg) rotateY(-3deg);
+  }
+
+  .depth-tilt:focus-within:not(:hover) {
+    transform: perspective(900px) translateY(-3px);
+  }
+}
+
+/* ---------- 9. .holo-divider ----------
+   Iridescent 1px hairline; use on <hr> or a role="separator" element. */
+.holo-divider {
+  display: block;
+  height: 1px;
+  margin: var(--space-5, 24px) 0;
+  border: 0;
+  background: var(--holo-line);
+}
+
+/* ---------- 10. High contrast ----------
+   App toggle (html.saaf-high-contrast) and OS (prefers-contrast: more):
+   no sheen, glow or floor shadow; solid borders; opaque backing; pressed clay
+   states shown as inverted fill. */
+html.saaf-high-contrast .holo-surface::before,
+html.saaf-high-contrast .holo-edge::before,
+html.saaf-high-contrast .holo-sheen::after,
+html.saaf-high-contrast .holo-glow::before,
+html.saaf-high-contrast .iso-stage::after,
+html.saaf-high-contrast .depth-tilt::after {
+  display: none;
+}
+
+html.saaf-high-contrast .holo-surface,
+html.saaf-high-contrast .holo-edge,
+html.saaf-high-contrast .clay-surface,
+html.saaf-high-contrast .clay-raised,
+html.saaf-high-contrast .clay-pressed,
+html.saaf-high-contrast .glass-panel,
+html.saaf-high-contrast .glass-panel-dark {
+  border: 2px solid #000 !important;
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+
+html.saaf-high-contrast .holo-divider {
+  height: 0;
+  border-top: 2px solid #000 !important;
+}
+
+html.saaf-high-contrast .clay-pressed,
+html.saaf-high-contrast .clay-surface[aria-pressed="true"],
+html.saaf-high-contrast .clay-surface[aria-checked="true"],
+html.saaf-high-contrast .clay-raised[aria-pressed="true"],
+html.saaf-high-contrast .clay-raised[aria-checked="true"] {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html.saaf-high-contrast .clay-pressed *,
+html.saaf-high-contrast .clay-surface[aria-pressed="true"] *,
+html.saaf-high-contrast .clay-surface[aria-checked="true"] *,
+html.saaf-high-contrast .clay-raised[aria-pressed="true"] *,
+html.saaf-high-contrast .clay-raised[aria-checked="true"] * {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+
+@media (prefers-contrast: more) {
+  .holo-surface::before,
+  .holo-edge::before,
+  .holo-sheen::after,
+  .holo-glow::before,
+  .depth-tilt::after {
+    display: none;
+  }
+
+  .holo-surface,
+  .holo-edge,
+  .clay-surface,
+  .clay-raised,
+  .clay-pressed,
+  .glass-panel {
+    border: 2px solid var(--color-text, #17152e);
+    background: var(--white, #ffffff);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .section-dark .holo-surface,
+  .section-dark .clay-surface,
+  .section-dark .clay-raised,
+  .section-dark .clay-pressed,
+  .glass-panel-dark {
+    border: 2px solid var(--color-text, #f4f1ff);
+    background: var(--midnight-950, #0a0920);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .clay-pressed,
+  .clay-surface[aria-pressed="true"],
+  .clay-surface[aria-checked="true"],
+  .clay-raised[aria-pressed="true"],
+  .clay-raised[aria-checked="true"] {
+    border-width: 3px;
+    box-shadow: inset 0 0 0 2px var(--color-text, #17152e);
+  }
+
+  .holo-divider {
+    height: 0;
+    border-top: 1px solid var(--color-text, #17152e);
+    background: none;
+  }
+}
+
+/* Windows forced colours: drop decoration, keep system borders */
+@media (forced-colors: active) {
+  .holo-surface::before,
+  .holo-edge::before,
+  .holo-sheen::after,
+  .holo-glow::before,
+  .iso-stage::after,
+  .depth-tilt::after {
+    display: none;
+  }
+
+  .holo-surface,
+  .holo-edge,
+  .clay-surface,
+  .clay-raised,
+  .clay-pressed,
+  .glass-panel,
+  .glass-panel-dark {
+    border: 1px solid CanvasText;
+  }
+
+  .clay-pressed,
+  .clay-surface[aria-pressed="true"],
+  .clay-surface[aria-checked="true"],
+  .clay-raised[aria-pressed="true"],
+  .clay-raised[aria-checked="true"] {
+    border: 3px solid Highlight;
+  }
+
+  .holo-divider {
+    border-top: 1px solid CanvasText;
+  }
+}
+
+/* ---------- 11. Print: plain paper ---------- */
+@media print {
+  .holo-surface::before,
+  .holo-edge::before,
+  .holo-sheen::after,
+  .holo-glow::before,
+  .iso-stage::after,
+  .depth-tilt::after {
+    display: none !important;
+  }
+
+  .holo-surface,
+  .clay-surface,
+  .clay-raised,
+  .clay-pressed,
+  .glass-panel,
+  .glass-panel-dark {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+  }
+}

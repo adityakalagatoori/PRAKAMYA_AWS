@@ -1,0 +1,21 @@
+# AWS SAM build output and local deploy settings
+.aws-sam/
+samconfig.local.toml
+
+# Secrets and keys
+.env
+*.pem
+
+# Python caches
+__pycache__/
+.pytest_cache/
+
+# Scheme data kept out of the repo (see docs/SECURITY.md)
+backend/schemes/
+
+# Generated at deploy time by scripts/deploy.sh
+web/config.js
+
+# Local editor tooling, not part of the project
+.claude/
+skills-lock.json

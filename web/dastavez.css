@@ -1,0 +1,187 @@
+/* Dastavez Chitra: document picture guide. Black and white only. Class-based. */
+
+:root {
+  --dc-ink: #000;
+  --dc-paper: #fff;
+  --dc-grey: #555;
+}
+
+.dc-section {
+  color: var(--dc-ink, #000);
+  line-height: 1.6;
+}
+
+.dc-heading {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.dc-progress {
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.dc-progress-bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 0 0 8px;
+  accent-color: var(--dc-ink, #000);
+}
+
+.dc-note,
+.dc-empty {
+  margin: 0 0 16px;
+  color: var(--dc-grey, #555);
+  font-size: 0.9375rem;
+}
+
+.dc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .dc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.dc-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  background: var(--dc-paper, #fff);
+  color: var(--dc-ink, #000);
+  border: 2px solid var(--dc-ink, #000);
+  border-radius: 16px;
+}
+
+.dc-figure {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.dc-art {
+  display: block;
+  margin: 0 auto;
+  width: 120px;
+  height: 120px;
+}
+
+.dc-art-frame {
+  fill: var(--dc-paper, #fff);
+  stroke: var(--dc-ink, #000);
+  stroke-width: 3;
+}
+
+.dc-art-line {
+  stroke: var(--dc-ink, #000);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dc-art-line-light {
+  stroke: var(--dc-grey, #555);
+}
+
+.dc-caption {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.dc-name {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+
+.dc-where {
+  margin: 0 0 8px;
+}
+
+.dc-label {
+  font-weight: 600;
+}
+
+.dc-needed {
+  margin: 0 0 12px;
+}
+
+.dc-needed-title {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.dc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 4px 10px;
+  border: 1px solid var(--dc-ink, #000);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dc-chip-flag {
+  padding: 0 6px;
+  border: 1px dashed var(--dc-ink, #000);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dc-tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--dc-ink, #000);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.dc-tick input {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--dc-ink, #000);
+  cursor: pointer;
+}
+
+.dc-tick-text {
+  font-weight: 600;
+}
+
+.dc-tick:focus-within,
+.dc-tick input:focus-visible {
+  outline: 3px solid var(--dc-ink, #000);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-tick {
+    transition: none;
+  }
+}

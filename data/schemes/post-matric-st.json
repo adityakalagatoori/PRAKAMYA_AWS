@@ -1,0 +1,48 @@
+{
+  "id": "post-matric-st",
+  "name_en": "Post-Matric Scholarship for ST students",
+  "name_hi": "अनुसूचित जनजाति छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Scholarship for ST students in post-matriculation education",
+  "benefit_text_hi": "अनुसूचित जनजाति के छात्रों को माध्यमिक-उपरांत शिक्षा के लिए छात्रवृत्ति",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": 250000,
+  "status": "confirmed",
+  "source_url": "https://tribal.nic.in",
+  "document_url": "https://tribalwelfare.goa.gov.in/wp-content/uploads/2025/04/Post-Matric.pdf",
+  "source_clause": "Ministry of Tribal Affairs, Post Matric Scholarship (Centrally Sponsored Scheme) for Scheduled Tribe students (regulation applicable from 01-04-2022), clause 3.3: family income from all sources must not exceed Rs 2,50,000 a year. The Rs 6 lakh figure belongs to a different scheme.",
+  "source_quote": "Scholarships will be paid to the students whose family income from all sources does not exceed Rs.2,50,000/- (Rs. Two lakh fifty thousand only) per annum.",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "category",
+      "op": "eq",
+      "value": "st"
+    }
+  ],
+  "documents": [
+    {
+      "code": "caste_certificate",
+      "name_en": "ST caste certificate",
+      "name_hi": "अनुसूचित जनजाति प्रमाण पत्र",
+      "where_en": "Tehsil / SDM office",
+      "where_hi": "तहसील / एसडीएम कार्यालय"
+    },
+    {
+      "code": "income_certificate",
+      "name_en": "Parental income certificate",
+      "name_hi": "माता-पिता की आय का प्रमाण पत्र",
+      "where_en": "Tehsil / revenue office",
+      "where_hi": "तहसील / राजस्व कार्यालय"
+    },
+    {
+      "code": "marksheet",
+      "name_en": "Previous year marksheet",
+      "name_hi": "पिछली कक्षा की अंकतालिका",
+      "where_en": "Issuing school or college",
+      "where_hi": "जारी करने वाला विद्यालय या महाविद्यालय"
+    }
+  ],
+  "internal_note": "Ministry of Tribal Affairs, Post Matric Scholarship (Centrally Sponsored Scheme) for the Students belonging to Scheduled Tribe for Studies in India, Regulation governing the award of scholarship (applicable from 01-04-2022), clause 3.3 Income Criteria. Read 2026-11-22 from the official PDF (PMS Scheme Guide Lines - Tribal Affairs.pdf). The Rs 6 lakh figure belongs to the separate National Fellowship and Scholarship guidelines, not this scheme."
+}

@@ -1,0 +1,447 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Sarkari Saathi prototype. Lambda matcher API and public S3 website. Region ap-southeast-2.
+
+# KNOWN WEAKNESS (prototype only): CloudFront could not be used because the
+# account is not yet verified for it. The site bucket is PUBLIC READ and served
+# over HTTP (and HTTPS via the S3 REST endpoint). Security headers are a meta tag in index.html instead.
+# Move to CloudFront with OAC once the account is verified.
+#
+# BUILD NOTE: scripts/deploy.sh copies data/schemes/*.json into backend/schemes/
+# before `sam build`. Do not build without that copy step.
+#
+# CORS: the API allows only this stack's two site origins (see SaathiApi).
+# SiteOrigin is still passed by scripts/deploy.sh but is no longer used for CORS.
+#
+# BUDGET: BudgetEmail is required. Budgets only alerts; it does not stop spending.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: prod
+    AllowedPattern: "^[a-z0-9-]{1,16}$"
+    Description: Deployment stage name, used in resource names and tags.
+  SiteOrigin:
+    Type: String
+    Default: ""
+    AllowedPattern: "^$|^https?://[A-Za-z0-9.-]+$"
+    Description: >
+      Exact origin of the web app (for example http://bucket.s3-website-ap-southeast-2.amazonaws.com),
+      with no trailing slash. Empty on the first deploy. scripts/deploy.sh sets it
+      on the second deploy. Empty means the API allows no cross-origin requests.
+  BudgetEmail:
+    Type: String
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+$"
+    ConstraintDescription: must be an email address
+    Description: >
+      Address for AWS Budgets alerts (80% actual and 100% forecast of $5).
+      Required. Never hardcode an email in this template.
+
+Conditions:
+  HasSiteOrigin: !Not [!Equals [!Ref SiteOrigin, ""]]
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # Matcher API (Lambda + HTTP API)
+  # ---------------------------------------------------------------------------
+  MatcherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "sarkari-saathi-${Stage}"
+      CodeUri: ../backend
+      Handler: src.handler.lambda_handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 10
+      ReservedConcurrentExecutions: 5
+      # No VpcConfig: the function runs outside a VPC, so there is no NAT cost.
+      # X-Ray records timing only; no request body is sent to it.
+      Tracing: Active
+      Environment:
+        Variables:
+          SCHEMES_DIR: /var/task/schemes
+          WATCH_BUCKET: !Ref WatchBucket
+          HISTORY_TABLE: !Ref HistoryTable
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref WatchBucket
+        # GET /history: Query on the history table, nothing else.
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:Query
+              Resource: !GetAtt HistoryTable.Arn
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: GET
+            Path: /health
+        Schemes:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: GET
+            Path: /schemes
+        Match:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: POST
+            Path: /match
+        Cliff:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: POST
+            Path: /cliff
+        Compare:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: POST
+            Path: /compare
+        ScamCheck:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: POST
+            Path: /scamcheck
+        Watch:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: GET
+            Path: /watch
+        History:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SaathiApi
+            Method: GET
+            Path: /history
+
+  # ---------------------------------------------------------------------------
+  # Rule Watch: daily scheduled check of official scheme clauses
+  # ---------------------------------------------------------------------------
+  WatchFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "sarkari-saathi-watch-${Stage}"
+      CodeUri: ../backend
+      Handler: src.watch_handler.lambda_handler
+      Runtime: python3.12
+      MemorySize: 256
+      # 8 sequential fetches, each up to 10 s, can exceed 30 s in the worst case.
+      Timeout: 120
+      # No VpcConfig: outside a VPC, no NAT cost.
+      Tracing: Active
+      Environment:
+        Variables:
+          WATCH_BUCKET: !Ref WatchBucket
+          SCHEMES_DIR: /var/task/schemes
+          ALERT_TOPIC_ARN: !Ref AlertTopic
+          HISTORY_TABLE: !Ref HistoryTable
+      Policies:
+        # Object access to the watch/ prefix, plus ListBucket on that prefix only.
+        # ListBucket is required: without it S3 answers AccessDenied (not NoSuchKey)
+        # for a state object that does not exist yet, and every run crashes.
+        - Statement:
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+                - s3:PutObject
+              Resource: !Sub "${WatchBucket.Arn}/watch/*"
+            - Effect: Allow
+              Action:
+                - s3:ListBucket
+              Resource: !GetAtt WatchBucket.Arn
+              Condition:
+                StringLike:
+                  s3:prefix: "watch/*"
+            - Effect: Allow
+              Action:
+                - sns:Publish
+              Resource: !Ref AlertTopic
+            # Change history: the watcher can only add items.
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+              Resource: !GetAtt HistoryTable.Arn
+      Events:
+        DailyCheck:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 day)
+            Description: Daily Rule Watch check of official scheme clauses
+
+  SaathiApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+      CorsConfiguration:
+        # Only this stack's own website. Built directly from the bucket: an earlier
+        # !If around the whole list was silently dropped, leaving the API with no
+        # CORS configuration, so browsers blocked every call from the site.
+        AllowOrigins:
+          - !Sub "http://${SiteBucket}.s3-website-${AWS::Region}.amazonaws.com"
+          # Same files over HTTPS through the S3 REST endpoint (open /index.html).
+          - !Sub "https://${SiteBucket}.s3.${AWS::Region}.amazonaws.com"
+          # Amplify Hosting copy (scripts/deploy_amplify.sh). The app is created
+          # outside this stack, so change this if the app is ever recreated.
+          - "https://main.d1t88ynufeottb.amplifyapp.com"
+          - "https://saathi.d1t88ynufeottb.amplifyapp.com"
+        AllowMethods:
+          - GET
+          - POST
+        AllowHeaders:
+          - Content-Type
+
+  # ---------------------------------------------------------------------------
+  # Static site: S3 website bucket (PUBLIC READ, no CloudFront; prototype weakness)
+  # ---------------------------------------------------------------------------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: false
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: false
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      Tags:
+        - Key: app
+          Value: sarkari-saathi
+        - Key: stage
+          Value: !Ref Stage
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Statement:
+          - Sid: PublicReadStaticSite
+            Effect: Allow
+            Principal: "*"
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+
+  # ---------------------------------------------------------------------------
+  # Rule Watch state: private bucket, objects under watch/<scheme_id>.json
+  # ---------------------------------------------------------------------------
+  WatchBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      Tags:
+        - Key: app
+          Value: sarkari-saathi
+        - Key: stage
+          Value: !Ref Stage
+
+  # ---------------------------------------------------------------------------
+  # Change history: one item per scheme per watcher run. Public facts about the
+  # official sources only; no user data. TTL (expires_at, 90 days) bounds growth.
+  # ---------------------------------------------------------------------------
+  HistoryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: app
+          Value: sarkari-saathi
+        - Key: stage
+          Value: !Ref Stage
+
+  # ---------------------------------------------------------------------------
+  # Alerts: one email topic for source changes and alarms. The subscriber must
+  # click the confirmation link AWS sends. Not KMS-encrypted: CloudWatch alarms
+  # cannot publish to a topic that uses the AWS-managed SNS key.
+  # ---------------------------------------------------------------------------
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Sarkari Saathi
+      Tags:
+        - Key: app
+          Value: sarkari-saathi
+        - Key: stage
+          Value: !Ref Stage
+
+  AlertEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref BudgetEmail
+
+  MatcherErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${AWS::StackName}-${Stage}-matcher-errors"
+      AlarmDescription: The matcher Lambda raised an error.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref MatcherFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  WatcherErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${AWS::StackName}-${Stage}-watcher-errors"
+      AlarmDescription: The daily source watcher Lambda failed.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref WatchFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  Api5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: !Sub "${AWS::StackName}-${Stage}-api-5xx"
+      AlarmDescription: The HTTP API returned a 5xx response.
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref SaathiApi
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub "${AWS::StackName}-${Stage}"
+      DashboardBody: !Sub |
+        {"widgets": [
+          {"type": "metric", "x": 0, "y": 0, "width": 12, "height": 6, "properties": {
+            "title": "API requests and errors", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/ApiGateway", "Count", "ApiId", "${SaathiApi}", {"label": "requests"}],
+                        ["AWS/ApiGateway", "4xx", "ApiId", "${SaathiApi}", {"label": "4xx (includes throttled)"}],
+                        ["AWS/ApiGateway", "5xx", "ApiId", "${SaathiApi}", {"label": "5xx"}]]}},
+          {"type": "metric", "x": 12, "y": 0, "width": 12, "height": 6, "properties": {
+            "title": "API latency (ms)", "region": "${AWS::Region}", "period": 300,
+            "metrics": [["AWS/ApiGateway", "Latency", "ApiId", "${SaathiApi}", {"stat": "p50", "label": "p50"}],
+                        ["AWS/ApiGateway", "Latency", "ApiId", "${SaathiApi}", {"stat": "p95", "label": "p95"}]]}},
+          {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6, "properties": {
+            "title": "Lambda invocations", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/Lambda", "Invocations", "FunctionName", "${MatcherFunction}", {"label": "matcher"}],
+                        ["AWS/Lambda", "Invocations", "FunctionName", "${WatchFunction}", {"label": "watcher"}]]}},
+          {"type": "metric", "x": 12, "y": 6, "width": 12, "height": 6, "properties": {
+            "title": "Lambda errors and throttles", "region": "${AWS::Region}", "stat": "Sum", "period": 300,
+            "metrics": [["AWS/Lambda", "Errors", "FunctionName", "${MatcherFunction}", {"label": "matcher errors"}],
+                        ["AWS/Lambda", "Errors", "FunctionName", "${WatchFunction}", {"label": "watcher errors"}],
+                        ["AWS/Lambda", "Throttles", "FunctionName", "${MatcherFunction}", {"label": "matcher throttles"}],
+                        ["AWS/Lambda", "Throttles", "FunctionName", "${WatchFunction}", {"label": "watcher throttles"}]]}},
+          {"type": "metric", "x": 0, "y": 12, "width": 12, "height": 6, "properties": {
+            "title": "Matcher duration (ms)", "region": "${AWS::Region}", "period": 300,
+            "metrics": [["AWS/Lambda", "Duration", "FunctionName", "${MatcherFunction}", {"stat": "p50", "label": "p50"}],
+                        ["AWS/Lambda", "Duration", "FunctionName", "${MatcherFunction}", {"stat": "p95", "label": "p95"}]]}},
+          {"type": "metric", "x": 12, "y": 12, "width": 12, "height": 6, "properties": {
+            "title": "Watcher duration (ms)", "region": "${AWS::Region}", "period": 86400,
+            "metrics": [["AWS/Lambda", "Duration", "FunctionName", "${WatchFunction}", {"stat": "Maximum", "label": "longest run"}]]}}
+        ]}
+
+  # ---------------------------------------------------------------------------
+  # Cost guard: monthly $5 budget. Email alerts only; Budgets does not cap spend.
+  # ---------------------------------------------------------------------------
+  MonthlyBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub "${AWS::StackName}-${Stage}-monthly-5usd"
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: 5
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+        - Notification:
+            NotificationType: FORECASTED
+            ComparisonOperator: GREATER_THAN
+            Threshold: 100
+            ThresholdType: PERCENTAGE
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref BudgetEmail
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the matcher HTTP API (no trailing slash)
+    Value: !Sub "https://${SaathiApi}.execute-api.${AWS::Region}.amazonaws.com"
+  SiteUrl:
+    Description: Website URL of the web app (HTTP, public prototype)
+    Value: !Sub "http://${SiteBucket}.s3-website-${AWS::Region}.amazonaws.com"
+  BucketName:
+    Description: Public S3 bucket holding the static site
+    Value: !Ref SiteBucket

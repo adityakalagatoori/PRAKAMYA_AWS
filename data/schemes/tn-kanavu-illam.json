@@ -1,0 +1,45 @@
+{
+  "id": "tn-kanavu-illam",
+  "name_en": "Kalaignarin Kanavu Illam rural housing (Tamil Nadu)",
+  "name_hi": "कलैञरिन कनवु इल्लम ग्रामीण आवास (तमिलनाडु)",
+  "level": "state",
+  "state": "TN",
+  "benefit_text_en": "A concrete house for rural families living in huts",
+  "benefit_text_hi": "झोपड़ी में रहने वाले ग्रामीण परिवारों के लिए पक्का घर",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": null,
+  "status": "confirmed",
+  "source_url": "https://tnrd.tn.gov.in/rdweb_newsite/project/reports/Public/public_page_table_content_details_view.php?tabular_content_id=MjY5&page_id=Ng%3D%3D",
+  "document_url": "https://tnrd.tn.gov.in/rdweb_newsite/project/reports/Public/public_page_table_content_details_view.php?tabular_content_id=MjY5&page_id=Ng%3D%3D",
+  "source_clause": "Tamil Nadu Rural Development and Panchayat Raj Department, scheme page Kalaignarin Kanavu Illam. Read 2026-11-28. The unit cost on the page is for 2024-25 and is not shown as current. The document list shown is our reading of the condition, not an official checklist.",
+  "source_quote": "Households listed in the “Housing for All” Survey database are eligible to be benefitted under this scheme, provided they possess Patta or ownership document for the house site.",
+  "last_checked": "2026-11-28",
+  "needs_manual_check": [
+    {
+      "hi": "ग्रामीण क्षेत्र में झोपड़ी या कच्चे घर में रहते हों और 'Housing for All' सर्वे में नाम हो",
+      "en": "Rural, living in a hut, and listed in the Housing for All survey"
+    },
+    {
+      "hi": "घर की ज़मीन का पट्टा या मालिकाना दस्तावेज़ हो",
+      "en": "You have a patta or ownership document for the house site"
+    }
+  ],
+  "extra_conditions_en": "Only for households listed in the Housing for All survey that have a patta or ownership document for the house site. Those without a house site are to be given one.",
+  "extra_conditions_hi": "केवल हाउसिंग फॉर ऑल सर्वे में दर्ज परिवार, जिनके पास घर की ज़मीन का पट्टा या स्वामित्व दस्तावेज़ हो। जिनके पास घर की ज़मीन नहीं है, उन्हें दी जानी है।",
+  "rules": [
+    {
+      "field": "area",
+      "op": "eq",
+      "value": "rural"
+    }
+  ],
+  "documents": [
+    {
+      "code": "tn_house_patta",
+      "name_en": "Patta or ownership document for the house site",
+      "name_hi": "घर की ज़मीन का पट्टा या स्वामित्व दस्तावेज़",
+      "where_en": "Revenue office",
+      "where_hi": "राजस्व कार्यालय"
+    }
+  ]
+}

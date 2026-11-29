@@ -1,0 +1,147 @@
+/* Saaf Nazar: display access panel. Black and white only. Class-based. */
+
+:root {
+  --saaf-ink: #000;
+  --saaf-paper: #fff;
+  --saaf-grey: #444;
+}
+
+/* ---- panel ------------------------------------------------------------- */
+
+.saaf-panel {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 16px;
+  color: var(--saaf-ink, #000);
+  background: var(--saaf-paper, #fff);
+  border: 2px solid var(--saaf-ink, #000);
+  border-radius: 16px;
+  line-height: 1.6;
+}
+
+.saaf-title {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.saaf-note,
+.saaf-disclaimer {
+  margin: 4px 0 12px;
+  color: var(--saaf-grey, #444);
+  font-size: 0.9375rem;
+}
+
+.saaf-switch,
+.saaf-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  min-width: 48px;
+  margin: 8px 0;
+  padding: 8px 14px;
+  color: var(--saaf-ink, #000);
+  background: var(--saaf-paper, #fff);
+  border: 2px solid var(--saaf-ink, #000);
+  border-radius: 12px;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.saaf-switch[aria-pressed="true"] {
+  color: var(--saaf-paper, #fff);
+  background: var(--saaf-ink, #000);
+}
+
+.saaf-status {
+  min-height: 1.6em;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.saaf-result {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+
+.saaf-result p {
+  margin: 4px 0;
+}
+
+.saaf-verdict {
+  font-weight: 700;
+}
+
+/* Failing elements flagged by the contrast check. */
+.saaf-fail-outline {
+  outline: 3px dashed var(--saaf-ink, #000) !important;
+  outline-offset: 2px !important;
+}
+
+/* Visible focus for every control in the panel. */
+.saaf-panel button:focus-visible {
+  outline: 3px solid var(--saaf-ink, #000);
+  outline-offset: 3px;
+}
+
+/* ---- large text: scales rem-based sizes -------------------------------- */
+
+html.saaf-large-text {
+  font-size: 125%;
+}
+
+/* ---- high contrast: pure black on white, overrides page colours --------- */
+
+html.saaf-high-contrast,
+html.saaf-high-contrast body {
+  color: #000 !important;
+  background: #fff !important;
+}
+
+html.saaf-high-contrast * {
+  color: #000 !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  border-color: #000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html.saaf-high-contrast a {
+  text-decoration: underline !important;
+}
+
+html.saaf-high-contrast .saaf-switch[aria-pressed="true"] {
+  color: #fff !important;
+  background-color: #000 !important;
+}
+
+html.saaf-high-contrast button:focus-visible,
+html.saaf-high-contrast a:focus-visible,
+html.saaf-high-contrast input:focus-visible {
+  outline: 3px solid #000 !important;
+  outline-offset: 3px !important;
+}
+
+/* ---- calm motion: stops transitions and animations --------------------- */
+
+html.saaf-calm-motion *,
+html.saaf-calm-motion *::before,
+html.saaf-calm-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- OS reduced-motion preference ------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .saaf-switch,
+  .saaf-action {
+    transition: none;
+  }
+}

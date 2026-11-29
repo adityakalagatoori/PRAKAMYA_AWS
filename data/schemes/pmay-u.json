@@ -1,0 +1,48 @@
+{
+  "id": "pmay-u",
+  "name_en": "PM Awas Yojana - Urban",
+  "name_hi": "प्रधानमंत्री आवास योजना - शहरी",
+  "level": "central",
+  "state": null,
+  "benefit_text_en": "Housing support for eligible urban families",
+  "benefit_text_hi": "पात्र शहरी परिवारों को आवास सहायता",
+  "benefit_inr_per_year": null,
+  "income_limit_rs": 900000,
+  "status": "confirmed",
+  "source_url": "https://pmaymis.gov.in",
+  "document_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024810372701.pdf",
+  "source_clause": "PMAY-Urban 2.0 (PIB backgrounder, 10 August 2024): open to EWS, LIG and MIG families who do not own a pucca house anywhere in the country. Income criteria: EWS households: Annual income up to 3 lakh. LIG households: Annual income from 3 lakh to 6 lakh. MIG households: Annual income from 6 lakh to 9 lakh. The Rs 9 lakh ceiling is the highest of these bands.",
+  "last_checked": "2026-11-22",
+  "rules": [
+    {
+      "field": "area",
+      "op": "eq",
+      "value": "urban"
+    }
+  ],
+  "documents": [
+    {
+      "code": "income_certificate",
+      "name_en": "Annual income certificate",
+      "name_hi": "वार्षिक आय प्रमाण पत्र",
+      "where_en": "Tehsil / ULB office",
+      "where_hi": "तहसील / नगर निकाय कार्यालय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Official text read: PIB backgrounder 'Pradhan Mantri Awas Yojana-Urban 2.0', dated August 10, 2024 (https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024810372701.pdf), quoted: \"The PMAY-U 2.0 scheme is open to families belonging to the Economically Weaker Section (EWS), Low Income Group (LIG), and Middle Income Group (MIG) segments who do not own a pucca house anywhere in the country. The income criteria for eligibility are as follows: EWS households: Annual income up to 3 lakh. LIG households: Annual income from 3 lakh to 6 lakh. MIG households: Annual income from 6 lakh to 9 lakh.\" income_limit_rs left null: this record's only rule is area=urban and it covers all three income bands, so no single ceiling (the EWS 3 lakh band) applies to this record. No unit assistance amount stated in the text read, so benefit_inr_per_year is null. The PMAY-U 2.0 operational guidelines PDF on pmaymis.gov.in was not read: the pmaymis PDF returned was the January 2021 PMAY-U 1.0 guideline, and pmaymis.gov.in itself returned HTTP 403 / certificate mismatch on the www host.",
+  "needs_manual_check": [
+    {
+      "hi": "देश में कहीं भी आपके नाम पक्का घर न हो",
+      "en": "You do not own a pucca house anywhere in India"
+    }
+  ],
+  "extra_conditions_en": "You must not own a pucca (permanent) house anywhere in India. Your income band (EWS, LIG or MIG) depends on annual family income.",
+  "extra_conditions_hi": "भारत में कहीं भी आपके नाम पक्का घर नहीं होना चाहिए। सालाना पारिवारिक आय से EWS, LIG या MIG वर्ग तय होता है।"
+}

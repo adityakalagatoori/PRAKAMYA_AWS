@@ -1,0 +1,53 @@
+{
+  "id": "kl-disability-pension",
+  "name_en": "Indira Gandhi National Disability Pension (Kerala)",
+  "name_hi": "इंदिरा गांधी राष्ट्रीय विकलांग पेंशन (केरल)",
+  "level": "state",
+  "state": "KL",
+  "benefit_text_en": "Rs 2,000 a month for destitute persons with a disability above 40%, whose family income is up to Rs 1 lakh a year. No upper age limit.",
+  "benefit_text_hi": "40% से अधिक दिव्यांगता वाले निराश्रित व्यक्तियों को हर महीने ₹2,000, जिनके परिवार की सालाना आय ₹1 लाख तक हो। ऊपर की आयु सीमा नहीं है।",
+  "benefit_inr_per_year": 24000,
+  "income_limit_rs": 100000,
+  "status": "confirmed",
+  "source_url": "https://welfarepension.lsgkerala.gov.in",
+  "document_url": "https://welfarepension.lsgkerala.gov.in/fAQs.aspx?pentypeid=3",
+  "source_clause": "Kerala Local Self Government Department, welfare pension portal (criteria page for the disability pension): family annual income not above Rs 1 lakh; destitute; disability above 40% (medical certificate or Social Security Mission ID); no upper age limit. The portal lists the amount as Rs 2,000 from 1 November 2025.",
+  "last_checked": "2026-11-28",
+  "rules": [],
+  "documents": [
+    {
+      "code": "disability_certificate",
+      "name_en": "Disability certificate (above 40%)",
+      "name_hi": "दिव्यांगता प्रमाण पत्र (40% से अधिक)",
+      "where_en": "Medical board / Social Security Mission",
+      "where_hi": "मेडिकल बोर्ड / सोशल सिक्योरिटी मिशन"
+    },
+    {
+      "code": "income_certificate",
+      "name_en": "Annual income certificate",
+      "name_hi": "वार्षिक आय प्रमाण पत्र",
+      "where_en": "Village office / local body",
+      "where_hi": "ग्राम कार्यालय / स्थानीय निकाय"
+    },
+    {
+      "code": "bank_passbook",
+      "name_en": "Bank passbook",
+      "name_hi": "बैंक पासबुक",
+      "where_en": "Bank branch",
+      "where_hi": "बैंक शाखा"
+    }
+  ],
+  "internal_note": "Criteria read from the Malayalam FAQ page, which has no document date. The promised rise to Rs 3,000 and an eligibility review appear only in news reports, so they are left out. hpwc.kerala.gov.in still shows Rs 1,600 and must not be used.",
+  "needs_manual_check": [
+    {
+      "hi": "40% से अधिक विकलांगता हो (मेडिकल प्रमाण पत्र के साथ)",
+      "en": "Disability above 40%, with a medical certificate"
+    },
+    {
+      "hi": "अगतिक (निराश्रित) हों, ज़मीन 2 एकड़ से कम हो और कोई सरकारी या सार्वजनिक पेंशन न हो",
+      "en": "Destitute, land under 2 acres, and no government or public-sector pension"
+    }
+  ],
+  "extra_conditions_en": "The disability must be above 40%. You must be destitute and must not hold more than 2 acres (not applicable to Scheduled Tribes). You must not pay income tax, and must not be a service or government pensioner, with limited exceptions. Apply at your local body of permanent residence.",
+  "extra_conditions_hi": "दिव्यांगता 40% से अधिक होनी चाहिए। आप निराश्रित हों और परिवार के पास 2 एकड़ से ज़्यादा ज़मीन न हो (अनुसूचित जनजाति पर लागू नहीं)। आप आयकर नहीं भरते हों और सरकारी या सेवा पेंशनभोगी न हों, कुछ सीमित अपवादों के साथ। स्थायी निवास के स्थानीय निकाय में आवेदन करें।"
+}

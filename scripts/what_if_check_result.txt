@@ -1,0 +1,14 @@
+What-if check: POST /cliff against live API
+API: https://66x3dqw6h0.execute-api.ap-southeast-2.amazonaws.com
+
+PASS  1 /cliff income=240000 sc: current_income_rs echoed, post-matric-sc eligible=True, headroom correct  [current_income_rs=240000 eligible=True threshold=250000 headroom=10000]
+PASS  1 /cliff income=250001 sc: current_income_rs echoed, post-matric-sc eligible=False, headroom correct  [current_income_rs=250001 eligible=False threshold=250000 headroom=-1]
+PASS  1 /cliff income=300000 sc: current_income_rs echoed, post-matric-sc eligible=False, headroom correct  [current_income_rs=300000 eligible=False threshold=250000 headroom=-50000]
+PASS  2a /cliff income=0 returns HTTP 200  [HTTP 200]
+PASS  2b /cliff income=100000000 (upper bound) returns HTTP 200  [HTTP 200]
+PASS  2c /cliff income=100000001 returns clear 400, no stack trace  [HTTP 400 trace_markers=[] body_len=46]
+PASS  3 /cliff income=240000.5 (non-integer) returns HTTP 400  [HTTP 400]
+PASS  4 /cliff missing income_annual_rs returns HTTP 400  [HTTP 400]
+PASS  5 /cliff response echoes no profile fields except current_income_rs  [profile_keys_found=[] unexpected_top_keys=[]]
+
+SUMMARY: PASS=9 FAIL=0 TOTAL=9
