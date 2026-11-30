@@ -169,4 +169,4 @@ Strings live in `i18n/keys.txt` and `i18n/<code>.txt`. After changing them run:
 
 The build fails if a string is missing or a number changes. Then check every screen:
 
-    SITE_URL=https://main.d1t88ynufeottb.amplifyapp.com/ node scripts/e2e_i18n.mjs 390
+    SITE_URL=https://saathi.d1t88ynufeottb.amplifyapp.com/ node scripts/e2e_i18n.mjs 390

@@ -8,7 +8,7 @@ Sarkari Saathi is a Hindi-first web app in 8 languages that helps low-income hou
 
 Every scheme links to its official source page and shows the clause it is based on. A scheme whose clause has not been read is labelled "unverified". The app can also check a suspicious scheme message for common scam signs.
 
-It is built on AWS, for the Techfest 2026-27 Campus to Cloud Hackathon sponsored by AWS, and it is designed to run within the AWS Free Tier. See [docs/BUILD_SUMMARY.md](docs/BUILD_SUMMARY.md) for the services used.
+It is built on AWS, for the Techfest 2026-27 Campus to Cloud Hackathon sponsored by AWS, and it is designed to run within the AWS Free Tier. See [docs/build_summary.pdf](docs/build_summary.pdf) for the services used.
 
 ## Who it helps
 
@@ -87,19 +87,19 @@ This is a working prototype, not a finished product.
 **Built and in the repository:**
 
 - Matching, cliff, comparison and state-filter API (Python on AWS Lambda, behind API Gateway).
-- Source watcher: a daily job, run by an EventBridge schedule, compares official documents with reference copies. It can currently check 2 of the 11 schemes (PMAY-G and PMAY-U).
+- Source watcher: a daily job, run by an EventBridge schedule, compares official documents with reference copies. It can currently check 2 of the 16 schemes (PMAY-G and PMAY-U).
 - Monitoring: a CloudWatch dashboard, three alarms and X-Ray tracing on the Lambda functions. Alarms and source changes are emailed through Amazon SNS, once the subscription is confirmed.
 - Hindi-first frontend in 8 languages (Hindi, English, Telugu, Tamil, Kannada, Bengali, Malayalam, Gujarati). The last six are machine translations that no native speaker has reviewed, and the app says so on screen. Also guided questions, document guide, printable checklist, calendar reminders and accessibility settings.
 - AWS SAM template, deploy script and test suite.
 
-**Scheme status (11 schemes: 8 central and 3 Tamil Nadu):** all are marked `confirmed`. The central clauses were read from official documents on 22 November 2026 and the Tamil Nadu ones on 28 November 2026. State schemes appear only when Tamil Nadu is chosen. Points to re-check:
+**Scheme status (16 schemes: 8 central and 8 state across 6 states):** all are marked `confirmed`. The central clauses were read from official documents on 22 November 2026 and the Tamil Nadu ones on 28 November 2026. State schemes appear only when the matching state is chosen. Points to re-check:
 
 - The Kalaignar Magalir Urimai rules come from a State Planning Commission report that summarises the July 2023 Government Order, not from the order itself. Several of its conditions cannot be checked by the form, so the Tamil Nadu schemes are never shown as plainly "likely".
 - The post-matric SC guideline covers up to 2025-26. The 2026-27 cycle has not been checked.
 - The PM-KISAN guideline read is the revision dated 29 March 2020.
 - Most schemes have no confirmed yearly benefit amount, so the app does not show one for them.
 
-**Live URL:** https://main.d1t88ynufeottb.amplifyapp.com (AWS Amplify Hosting). The same files are also in the S3 bucket that `scripts/deploy.sh` uploads to.
+**Live URL:** https://saathi.d1t88ynufeottb.amplifyapp.com (AWS Amplify Hosting). The same files are also in the S3 bucket that `scripts/deploy.sh` uploads to.
 
 **Known limits:**
 
@@ -108,12 +108,13 @@ This is a working prototype, not a finished product.
 - The API has no authentication. Rate limits apply.
 - Results are a first check. They are not legal decisions.
 
-Free Tier coverage and costs must be checked in the AWS console. See [docs/BUILD_SUMMARY.md](docs/BUILD_SUMMARY.md).
+Free Tier coverage and costs must be checked in the AWS console. See [docs/build_summary.pdf](docs/build_summary.pdf).
 
 ## More documentation
 
-- [Idea brief](docs/IDEA_BRIEF.md)
-- [Build summary](docs/BUILD_SUMMARY.md)
+- [Links](docs/LINKS.md)
+- [Idea brief](docs/idea_brief.pdf)
+- [Build summary](docs/build_summary.pdf)
 - [Security](docs/SECURITY.md)
 - [Deployment guide](docs/DEPLOY.md)
 - [Problem evidence](docs/PROBLEM_EVIDENCE.md)

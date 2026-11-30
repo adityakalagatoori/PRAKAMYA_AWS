@@ -4,7 +4,7 @@ This document describes the security posture of the prototype as it is built tod
 
 ## Current posture at a glance
 
-- **HTTPS through AWS Amplify Hosting.** The address to share is https://main.d1t88ynufeottb.amplifyapp.com ; it redirects `http` to `https`. The older S3 addresses (HTTP website endpoint and HTTPS object endpoint) are still open. The API is served over HTTPS by API Gateway.
+- **HTTPS through AWS Amplify Hosting.** The address to share is https://saathi.d1t88ynufeottb.amplifyapp.com ; it redirects `http` to `https`. The older S3 addresses (HTTP website endpoint and HTTPS object endpoint) are still open. The API is served over HTTPS by API Gateway.
 - **Public read bucket.** The site bucket allows public `s3:GetObject`. This is a prototype choice, because the account is not yet verified for CloudFront, which would allow a private bucket with Origin Access Control.
 - **No personal data stored.** The request handlers are stateless. The one database table (change history) holds only watcher results about public official sources.
 - **Strict validation** on every request body (see below).

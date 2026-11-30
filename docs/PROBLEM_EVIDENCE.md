@@ -1,6 +1,6 @@
 # Problem evidence: Sarkari Saathi
 
-Checked 2026-11-22. Scope: quantitative facts behind the claim in `IDEA_BRIEF.md` that eligible people often do not receive schemes they qualify for, and that scheme information and forms are a barrier.
+Checked 2026-11-22. Scope: quantitative facts behind the claim in the idea brief (docs/idea_brief.pdf) that eligible people often do not receive schemes they qualify for, and that scheme information and forms are a barrier.
 
 ## Summary
 
